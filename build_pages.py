@@ -130,7 +130,7 @@ def page(slug, title, desc, kicker, h1, dek, img, img_alt, body, sources, about_
 <div class="next">{nxt}</div>
 <div class="src"><h3>Sources</h3><ul>{src}</ul></div>
 </main>
-<footer><span>&copy; 2026 Rodriquez Wright II</span><span><a href="/">rodriquezwright.com</a> &middot; <a href="https://leooperations.com/team/rodriquez-wright-ii/">Leo Operations</a> &middot; <a href="https://www.washingtondcmagazine.com/author/rod/">Washington DC Magazine</a> &middot; <a href="https://about.me/rodriquezwrightii">About.me</a></span></footer>
+<footer><span>&copy; 2026 Rodriquez Wright II</span><span><a href="/">rodriquezwright.com</a> &middot; <a href="https://leooperations.com/team/rodriquez-wright-ii/">Leo Operations</a> &middot; <a href="https://www.washingtondcmagazine.com/author/rod/">Washington DC Magazine</a> &middot; <a href="https://about.me/rodriquezwrightii">About.me</a></span><span>Designed by <a href="https://leooperations.com/" target="_blank" rel="noopener">Leo Operations</a></span></footer>
 {CF_BEACON}
 </body>
 </html>
