@@ -305,10 +305,23 @@ def _photo_body():
 <li><a href="https://www.instagram.com/rod212/">Instagram @rod212</a></li>
 <li><a href="https://leooperations.com/nashville-photographer/">Book a Nashville event photographer</a> and <a href="https://leooperations.com/nashville-videographer/">videographer</a></li>
 </ul>
+<h2>Questions about <em>Rod Wright</em></h2>
+<h3>Who is Rod Wright, the photographer?</h3>
+<p>Rod Wright is the working name of Rodriquez Wright II, a Nashville photographer and filmmaker and the founder of Leo Operations. He has photographed more than 1,000 events, including the Met Gala, Beyoncé, JAY-Z and Washington's 2026 DC Chamber gala.</p>
+<h3>Where is Rod Wright Photography based?</h3>
+<p>Rod Wright Photography is based in Nashville, Tennessee, and shoots across the country, with regular work in Washington, D.C.</p>
+<h3>How do I book Rod Wright?</h3>
+<p>Bookings go through <a href="https://leooperations.com/nashville-photographer/">Leo Operations</a>. Galleries from past events are on <a href="https://rodwrightphotography.pixieset.com/">Pixieset</a>.</p>
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":PERSON,"name":"Rodriquez Wright II","alternateName":["Rod Wright","Rod Wright Photography"],"jobTitle":["Photographer","Filmmaker"],"homeLocation":{"@type":"City","name":"Nashville","address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"}},"sameAs":["https://rodwrightphotography.pixieset.com/","https://www.instagram.com/rod212/","https://commons.wikimedia.org/wiki/Category:Photographs_by_Rod_Wright"]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Who is Rod Wright, the photographer?","acceptedAnswer":{"@type":"Answer","text":"Rod Wright is the working name of Rodriquez Wright II, a Nashville photographer and filmmaker and the founder of Leo Operations. He has photographed more than 1,000 events."}},
+  {"@type":"Question","name":"Where is Rod Wright Photography based?","acceptedAnswer":{"@type":"Answer","text":"Nashville, Tennessee, with work across the country, including Washington, D.C."}},
+  {"@type":"Question","name":"How do I book Rod Wright?","acceptedAnswer":{"@type":"Answer","text":"Bookings go through Leo Operations at leooperations.com/nashville-photographer/."}}]}]}, ensure_ascii=False)}</script>
 """
-urls.append(page('photography', 'Rod Wright Photography | Rodriquez Wright II, Photographer and Filmmaker',
-  'Rod Wright (Rodriquez Wright II) is a Nashville photographer and filmmaker: 1,000+ events, Beyoncé, JAY-Z, the Met Gala, campaigns, galas and weddings.',
-  'The photographer', 'Rod Wright <em>Photography</em>', 'Red carpets, campaigns, concerts and weddings, through the lens of Rodriquez Wright II.',
+urls.append(page('photography', 'Rod Wright, Photographer | Rod Wright Photography, Nashville',
+  'Rod Wright (Rodriquez Wright II) is a Nashville photographer and filmmaker. Rod Wright Photography: 1,000+ events, Beyoncé, JAY-Z, the Met Gala, campaigns, galas and weddings.',
+  'Nashville photographer', 'Rod Wright, <em>Photographer</em>', 'Rod Wright Photography: red carpets, campaigns, concerts and weddings, shot by Rodriquez Wright II in Nashville and nationwide.',
   'photos/p01.jpg', 'Rod Wright behind the camera', _photo_body(), [LEO, WDCM, ('Rod Wright Photography on Pixieset', 'https://rodwrightphotography.pixieset.com/')], 'CollectionPage'))
 
 
