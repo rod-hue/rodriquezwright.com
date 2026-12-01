@@ -6,7 +6,7 @@ import json, os
 
 SITE = 'https://rodriquezwright.com'
 PERSON = SITE + '/#person'
-NAV = [('About', '/about/'), ('Campaigns', '/campaigns/'), ('Publisher', '/publisher/'), ('Writing', '/writing/'), ('Guides', '/guides/'), ('Photography', '/photography/'), ('Film', '/film/'), ('Rod212', '/rod212/'), ('Work with him', '/#hire')]
+NAV = [('About', '/about/'), ('Campaigns', '/campaigns/'), ('Publisher', '/publisher/'), ('Writing', '/writing/'), ('Guides', '/guides/'), ('Photography', '/photography/'), ('Film', '/film/'), ('Rod212', '/rod212/'), ('Press', '/press/'), ('Work with him', '/#hire')]
 
 CSS = """
 :root{--bg:#0a0a0b;--bg2:#111113;--ink:#f3efe6;--dim:#a19c92;--faint:#5c5850;--line:rgba(243,239,230,.12);--gold:#d4a957;--gold2:#f0cf8a;
@@ -33,7 +33,7 @@ main p{margin:0 0 18px;color:#e6e1d6}main p a{color:var(--gold2);text-underline-
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:30px 0}
 .facts div{background:var(--bg2);padding:18px 20px}.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--gold2);line-height:1.1}.facts span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 /* writing */.w-list{display:grid;gap:14px;margin:10px 0 30px}.w-item{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg2)}.w-item h3{margin:6px 0 6px;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.2;text-transform:none;letter-spacing:0;color:#f3efe6}.w-item h3 a{color:inherit;text-decoration:none}.w-item h3 a:hover{color:var(--gold2)}.w-item p{margin:0;color:var(--dim);font-size:15px}
-.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:18px 0 34px}.ph-grid figure{margin:0;border-radius:12px;overflow:hidden;background:var(--bg2);position:relative;aspect-ratio:4/5}.ph-grid img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}.ph-grid figcaption{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.6);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#f3efe6}
+.press-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}.press-grid figure{aspect-ratio:auto!important}.press-grid img{height:auto!important}.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:18px 0 34px}.ph-grid figure{margin:0;border-radius:12px;overflow:hidden;background:var(--bg2);position:relative;aspect-ratio:4/5}.ph-grid img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}.ph-grid figcaption{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.6);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#f3efe6}
 ul.list{margin:0 0 18px 1.2em}ul.list li{margin:6px 0;color:#e6e1d6}
 .src{border-top:1px solid var(--line);margin-top:60px;padding-top:22px}.src h3{margin-top:0}.src li{font-size:14.5px;color:var(--dim);margin:6px 0}
 .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:50px}
@@ -356,6 +356,39 @@ urls.append(page('film', 'Rodriquez Wright II | Videographer and Filmmaker, Rod 
   'The filmmaker', 'Rod Wright <em>Films</em>', 'Campaign ads, event films and documentaries, directed and shot by Rodriquez Wright II.',
   'work/tsu.jpg', 'TSU Homecoming 2025 film by Rodriquez Wright II', _film_body(), [LEO, ('Leo Operations on YouTube', 'https://www.youtube.com/@leooperations')], 'CollectionPage'))
 
+PRESS = [
+ ('rodriquez-wright-headshot', 'Rodriquez Wright, official headshot', 'Official headshot'),
+ ('rodriquez-wright-portrait', 'Rodriquez Wright seated in a gallery, wearing a black suit', 'Portrait'),
+ ('rodriquez-wright-us-capitol', 'Rodriquez Wright at the U.S. Capitol in Washington', 'U.S. Capitol'),
+ ('rodriquez-wright-harvard', 'Rodriquez Wright in a Harvard lecture hall', 'Harvard'),
+ ('rodriquez-wright-john-wall', 'Rodriquez Wright with John Wall at the DC Chamber of Commerce 2026 Chamber\'s Choice Awards and Gala', 'With John Wall'),
+ ('rodriquez-wright-ja-morant', 'Rodriquez Wright with Ja Morant of the Memphis Grizzlies', 'With Ja Morant'),
+ ('rodriquez-wright-jaren-jackson-jr', 'Rodriquez Wright with Jaren Jackson Jr. of the Memphis Grizzlies', 'With Jaren Jackson Jr.'),
+ ('rodriquez-wright-jason-wexler', 'Rodriquez Wright with Memphis Grizzlies president Jason Wexler', 'With Jason Wexler'),
+ ('rodriquez-wright-nicole-ari-parker', 'Rodriquez Wright with actress Nicole Ari Parker', 'With Nicole Ari Parker'),
+]
+def _press_body():
+    figs = ''.join(f'<figure><a href="/press/{f}.jpg"><img src="/press/{f}.jpg" alt="{esc(a)}" loading="lazy"></a><figcaption>{esc(c)}</figcaption></figure>' for f, a, c in PRESS)
+    ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": "Rodriquez Wright press photos", "url": SITE + '/press/',
+          "about": {"@id": PERSON},
+          "associatedMedia": [{"@type": "ImageObject", "contentUrl": f"{SITE}/press/{f}.jpg", "name": a, "caption": a,
+                               "about": {"@id": PERSON}, "creditText": "Leo Operations", "creator": {"@type": "Organization", "name": "Leo Operations"},
+                               "copyrightNotice": "Leo Operations", "license": SITE + '/press/', "acquireLicensePage": SITE + '/press/'} for f, a, c in PRESS]}
+    return f"""
+<p><strong>Rodriquez Wright</strong> (Rodriquez Wright II, known as Rod Wright) is a political strategist, the founder of <a href="https://leooperations.com/">Leo Operations</a>, the founder and editor-in-chief of <a href="https://www.washingtondcmagazine.com/">Washington DC Magazine</a> and the recording artist Rod212. He is based in Nashville and works in Washington and nationwide.</p>
+<p>These are the official photos of Rodriquez Wright for press, event programs and publications. Each opens at full size. Please credit <strong>Leo Operations</strong>.</p>
+<div class="ph-grid press-grid">{figs}</div>
+<h2>Short <em>bio</em></h2>
+<p>Rodriquez Wright II is a political strategist, publisher and recording artist. He founded Leo Operations, a national field, media and creative firm, in 2019, and he is the founder and editor-in-chief of Washington DC Magazine. He has worked on campaigns since 2012, including as Tennessee state organizing director for Michael Bloomberg's 2020 presidential campaign, and he has photographed more than 1,000 events. He records as Rod212.</p>
+<h2>Not to be <em>confused</em></h2>
+<p>Rodriquez Wright II of Nashville and Washington is not connected to any other person who shares the name Rodriquez Wright. The only official sources for him are this site, <a href="https://leooperations.com/team/rodriquez-wright-ii/">Leo Operations</a> and <a href="https://www.washingtondcmagazine.com/author/rod/">Washington DC Magazine</a>.</p>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+"""
+urls.append(page('press', 'Rodriquez Wright | Official Press Photos and Bio',
+  'Official press photos and bio of Rodriquez Wright (Rodriquez Wright II), political strategist, founder of Leo Operations and editor-in-chief of Washington DC Magazine.',
+  'Press', 'Rodriquez <em>Wright</em>', 'Official photos and a short bio for press, programs and publications.',
+  'press/rodriquez-wright-portrait.jpg', 'Rodriquez Wright', _press_body(), [LEO, WDCM, ('Wikimedia Commons: Rodriquez Wright II', 'https://commons.wikimedia.org/wiki/Category:Rodriquez_Wright_II')], 'ImageGallery'))
+
 import subprocess, datetime
 def lastmod(u):
     # Date of the last commit that changed this page; today if it has uncommitted changes.
@@ -363,8 +396,10 @@ def lastmod(u):
     if subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', f]).returncode or not subprocess.run(['git', 'ls-files', f], capture_output=True, text=True).stdout.strip():
         return datetime.date.today().isoformat()
     return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', f], capture_output=True, text=True).stdout.strip() or datetime.date.today().isoformat()
-sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-sm += [f'  <url><loc>{u}</loc><lastmod>{lastmod(u)}</lastmod></url>' for u in [SITE + '/'] + urls]
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+def _imgs(u):
+    return ''.join(f'<image:image><image:loc>{SITE}/press/{f}.jpg</image:loc></image:image>' for f, a, c in PRESS) if u.endswith('/press/') else ''
+sm += [f'  <url><loc>{u}</loc><lastmod>{lastmod(u)}</lastmod>{_imgs(u)}</url>' for u in [SITE + '/'] + urls]
 sm += ['</urlset>']
 open('sitemap.xml', 'w').write('\n'.join(sm) + '\n')
 print('\n'.join(urls))
