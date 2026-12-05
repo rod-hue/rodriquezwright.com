@@ -452,12 +452,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 
 /* in frame */
 .inframe{padding-bottom:0}
-.inframe-box{position:relative;overflow:hidden;height:clamp(520px,95vh,980px);margin:clamp(28px,5vh,48px) calc(var(--pad)*-1) 0}
-.inframe .gcols{position:absolute;inset:-12% var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.inframe{padding-bottom:clamp(72px,11vh,140px)}
+.inframe-box{margin-top:clamp(28px,5vh,48px)}
+.inframe .gcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.gcol:nth-child(2){margin-top:8%}.gcol:nth-child(3){margin-top:3%}.gcol:nth-child(4){margin-top:11%}
 .gcol{display:flex;flex-direction:column;gap:12px}
 .gcol img{width:100%;aspect-ratio:2/3;object-fit:cover}
 
-@media (max-width:760px){.inframe .gcols{grid-template-columns:repeat(2,minmax(0,1fr))}.gcol:nth-child(n+3){display:none}}
+@media (max-width:760px){.inframe .gcols{grid-template-columns:repeat(2,minmax(0,1fr))}.gcol:nth-child(3),.gcol:nth-child(4){margin-top:0}.gcol:nth-child(4){margin-top:8%}}
 
 /* press */
 .press{list-style:none;border-top:2px solid var(--ink)}
@@ -1102,12 +1104,33 @@ SCRIPT = r"""
   gsap.utils.toArray('.rec, .ledger li, .press li, .svc li').forEach(function(r){gsap.from(r,{opacity:0,y:24,duration:.9,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 92%'}})});
   // ROD212 outline drift
   gsap.fromTo('.artist-word',{xPercent:4},{xPercent:-10,ease:'none',scrollTrigger:{trigger:'.artist',start:'top bottom',end:'bottom top',scrub:true}});
-  // in-frame columns parallax
-  gsap.utils.toArray('.gcol').forEach(function(c){gsap.fromTo(c,{yPercent:-c.dataset.speed},{yPercent:+c.dataset.speed,ease:'none',scrollTrigger:{trigger:'.inframe-box',start:'top bottom',end:'bottom top',scrub:true}})});
   // image reveals
   gsap.utils.toArray('.strat figure img, .artist-photo img, .letters img').forEach(function(im){gsap.from(im,{clipPath:'inset(100% 0 0 0)',duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:im,start:'top 85%'}})});
 })();
 </script>"""
 
-open('index.html', 'w').write(build())
+import json as _json
+_FACES = _json.load(open('_faces.json'))
+def face_pos(html_out):
+    def fix(m):
+        tag = m.group(0); src = re.search(r'src="([^"]+)"', tag)
+        if not src: return tag
+        f = _FACES.get(src.group(1))
+        if not f or not f.get('b'): return tag
+        bs = sorted(f['b'], key=lambda b: b[2]*b[3], reverse=True)
+        big = bs[0][2]*bs[0][3]
+        keep = [b for b in bs if b[2]*b[3] >= .4*big][:3]
+        x0 = min(b[0] for b in keep); x1 = max(b[0]+b[2] for b in keep)
+        y0 = min(b[1] for b in keep); y1 = max(b[1]+b[3] for b in keep)
+        cx = round((x0+x1)/2*100); cy = round(max(0, (y0+y1)/2 - .04)*100)
+        pos = f'object-position:{cx}% {cy}%;transform-origin:{cx}% {cy}%'
+        if 'style="' in tag:
+            tag = re.sub(r'object-position:[^;"]*;?', '', tag)
+            tag = re.sub(r'transform-origin:[^;"]*;?', '', tag)
+            tag = tag.replace('style="', f'style="{pos};', 1)
+        else:
+            tag = tag.replace('<img ', f'<img style="{pos}" ', 1)
+        return tag
+    return re.sub(r'<img [^>]+>', fix, html_out)
+open('index.html', 'w').write(face_pos(build()))
 print('index.html written', len(open('index.html').read()))

@@ -424,3 +424,9 @@ sm += [f'  <url><loc>{u}</loc><lastmod>{lastmod(u)}</lastmod>{_imgs(u)}</url>' f
 sm += ['</urlset>']
 open('sitemap.xml', 'w').write('\n'.join(sm) + '\n')
 print('\n'.join(urls))
+
+import glob, face_fix
+for _p in glob.glob("*/index.html"):
+    if _p.split("/")[0] in ("archive","cbc","dcchamber","ig","media","photos","work","img","data","share","_src","_seo","_motion"): continue
+    _h=open(_p).read(); _n=face_fix.fix_html(_h)
+    if _n!=_h: open(_p,"w").write(_n)
