@@ -150,7 +150,7 @@ CSS = r"""
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--paper);overflow-x:clip;scroll-behavior:smooth}
+html{background:var(--paper);overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.62 var(--sans);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
@@ -163,8 +163,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:200}.skip:focus{left:8px}
 
 /* paper grain */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.35;mix-blend-mode:multiply;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* running head */
 .rh{position:fixed;top:0;left:0;right:0;z-index:80;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
@@ -564,7 +562,7 @@ def build():
     strat_p = S.select('.strat-copy p')
     tt_stats = ''.join(f'<div><b>{e(d.b.get_text())}</b><span>{e(d.span.get_text())}</span></div>' for d in S.select('.tt-stats > div'))
 
-    body = f'''<a class="skip" href="#letter">Skip to content</a>
+    body = f'''<a class="skip" href="#ledger">Skip to content</a>
 <header class="rh" id="rh">
   <a class="mono" href="#top" aria-label="Rodriquez Wright II, home">RW <i>II</i></a>
   <nav aria-label="Sections"><a href="#strategist">Strategist</a><a href="#studio">Studio</a><a href="#archive">Archive</a><a href="#publisher">Publisher</a><a href="#artist">Artist</a><a href="#press">Press</a></nav>
@@ -615,7 +613,6 @@ def build():
   </aside>
 </section>
 
-{section_letter()}
 {section_ledger()}
 
 <section class="feature night" id="room" aria-label="In the room">
@@ -824,7 +821,6 @@ SCRIPT = r"""
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -834,8 +830,6 @@ SCRIPT = r"""
     v.src=v.dataset.hero;v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){})})();
   if(reduce||!window.gsap){return}
   gsap.registerPlugin(ScrollTrigger);
-  if(window.Lenis){var lenis=new Lenis({lerp:.1});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)&&!a.dataset.u){e.preventDefault();lenis.scrollTo(id,{offset:-56})}})})}
 
   // cover drops onto the desk
   var tl=gsap.timeline({defaults:{ease:'expo.out'}});
