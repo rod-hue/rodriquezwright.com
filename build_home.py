@@ -548,6 +548,293 @@ def section_ledger():
   <ol class="ledger">{"".join(rows)}</ol>
 </section>'''
 
+# ---------- DESK + PAGE-FLIP BOOK (inspired by interactive desk portfolios) ----------
+def _img(tag, extra=''):
+    return f'<img {attrs(tag, keep=("src","alt","style","width","height"))} loading="lazy"{extra}>'
+
+def _film(w, cls='bf'):
+    return (f'<button class="{cls}" data-yt="{w["yt"]}" aria-label="Play {e(w["title"])}">'
+            f'<img {attrs(w["img"], keep=("src","style","width","height"))} alt="" loading="lazy">'
+            f'<video style="{w["vstyle"]}" muted loop playsinline preload="none" data-src="{w["vsrc"]}" aria-hidden="true"></video>'
+            f'<span class="bf-cap"><i>{e(w["cat"])}</i><b>{e(w["title"])}</b></span></button>')
+
+def _reel(s):
+    return (f'<button class="bf" data-yt="{s["yt"]}" aria-label="Watch {e(s["title"])}">'
+            f'<img {attrs(s["poster"], keep=("src","style","width","height"))} alt="" loading="lazy">'
+            f'<video style="{s["vstyle"]}" muted loop playsinline preload="none" data-src="{s["vsrc"]}" aria-hidden="true"></video>'
+            f'<span class="bf-cap"><i>{e(s["views"])}</i><b>{e(s["title"])}</b></span></button>')
+
+def _ph(size, img, b, sp):
+    return f'<figure class="bp">{_img(img)}<figcaption><b>{e(b)}</b><i>{e(sp)}</i></figcaption></figure>'
+
+def page(n, body, tone='paper', label=''):
+    fol = '' if n is None else f'<div class="pg-fol"><span>{n:02d}</span><span>{e(label)}</span><span>Issue No. II</span></div>'
+    return f'<div class="pg {tone}">{body}{fol}</div>'
+
+def section_desk():
+    room_by = {b: (s, i, b, sp) for (s, i, b, sp) in room}
+    def r(name): return room_by.get(name) or room[0]
+    wall_by = {w['title']: w for w in wall}
+    slide_by = {s['title']: s for s in slides}
+    strat_img = S.select_one('#stratImg img')
+    artist_img = S.select_one('.artist-bg img')
+    portrait = S.select_one('.contact-img img')
+    dcc_imgs = dcc_grid.select('img')
+    cbc_imgs = cbc_grid.select('img')
+    arc_imgs = [a.img for row in arc_rows for a in row]
+    arc_pick = [arc_imgs[i] for i in (0, 3, 7, 12, 20, 33) if i < len(arc_imgs)]
+    tracks = ''.join(f'<li><b>{e(li.select("span")[0].get_text())}</b><span>{e(li.select("span")[1].get_text())}</span></li>' for li in S.select('.tracks li'))
+    listen = ''.join(str(a) for a in S.select('.listen a'))
+    socials = ''.join(str(a) for a in S.select('.socials a'))
+    rows = ''.join(f'<li><b>{e(yr)}</b><span>{e(h3)}</span></li>' for yr, h3, p, f in timeline)
+    ledger = [('650K', 'Doors knocked by field programs he built and led'), ('228K', 'Voter calls in one statewide presidential program'),
+              ('25', 'States of campaign, ballot and organizing work'), ('40+', 'Campaigns, officials and causes served'), ('1,000+', 'Events photographed, swearing-ins to galas')]
+    led = ''.join(f'<li><b>{a}</b><span>{e(b)}</span></li>' for a, b in ledger)
+    toks = ''.join(f'<a class="btok" href="{e(li.a["href"])}" target="_blank" rel="noopener"><img {attrs(li.a.img, keep=("src","alt","width","height"))} loading="lazy"><span>{e(li.select_one(".tt-meta b").get_text())}<i>{e(li.select(".tt-meta .mono")[-1].get_text())}</i></span></a>' for li in tt_cards[:3])
+    press_l = ''.join(f'<li><a href="{e(h)}" target="_blank" rel="noopener"><i>{e(s)}</i><b>{e(t)}</b></a></li>' for h, s, t, d in press[:6])
+    svc_l = ''.join(f'<li><a href="#letters" data-u="rod" data-d="leooperations.com" data-s="{s}"><i>{e(n)}</i><b>{e(t)}</b></a></li>' for n, t, d, s, peek in svc)
+    stats = ''.join(f'<div><b>{e(d.b.get_text())}</b><span>{e(d.span.get_text())}</span></div>' for d in S.select('.tt-stats > div'))
+
+    COVER = f'''<article class="cover" id="cover" aria-label="Cover: open the issue">
+      <div class="cover-media"><img width="1466" height="2200" src="img/hero.jpg" alt="Rodriquez Wright II seated on a bench in a dark art gallery, wearing a black tuxedo, chin resting on his fist" fetchpriority="high"><video class="hero-vid" muted loop playsinline preload="none" poster="img/hero.jpg" data-hero="img/hero-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="cv-top"><span>Nashville / Washington</span><span>Issue No. II</span><span>Winter 2026</span></div>
+      <h1 class="mast"><span class="first">Rodriquez</span><span class="row"><span class="word">Wright</span><span class="ii">II</span></span></h1>
+      <ul class="cl-r" aria-label="Highlights"><li><b>Campaigns</b>650K doors knocked</li><li><b>Media</b>1,000+ events shot</li><li><b>Music</b>1M views on Monday</li></ul>
+      <div class="cl-l"><span class="tag">The cover story</span><p class="big">The strategist Nashville voters <em>never see</em></p><p class="sm">Plus: the publisher of Washington DC Magazine, and Rod212 on a million views.</p></div>
+      <div class="bc" aria-hidden="true"><svg viewBox="0 0 93 40">{BARCODE}</svg><span>RW 0212 II</span></div>
+    </article>'''
+
+    contents = [('The Strategist', 'Fourteen years, 25 states', 1, 2), ('The Ledger', 'Receipts, not adjectives', 2, 4), ('In the Room', 'Shot by Rod Wright', 3, 6),
+                ('The Studio', 'He films it', 4, 8), ('The Archive', '1,000+ events', 5, 10), ('The Publisher', 'Washington DC Magazine', 7, 13),
+                ('Rod212', 'Monday and a million', 7, 14), ('Now Booking', 'Work with me', 10, 19)]
+    toc = ''.join(f'<li><button data-go="{s}"><i>{pg:02d}</i><b>{e(t)}</b><span>{e(d)}</span></button></li>' for t, d, s, pg in contents)
+
+    P = [
+     # spread 1
+     page(1, f'<p class="pk">In this issue</p><h2 class="ph">Contents</h2><ol class="ptoc">{toc}</ol>', 'paper', 'Contents'),
+     page(2, f'<div class="pimg" style="height:58%">{_img(strat_img)}</div><p class="pk red">Feature / The cover story</p><h2 class="ph">The <em>Strategist.</em></h2><p class="pd">Every empty seat is a voter someone still has to reach.</p>', 'night', 'The Strategist'),
+     # spread 2
+     page(3, '<p class="pt drop">He started as a legislative intern in the Tennessee State Senate. He built from there.</p><p class="pt">As founder of <b>Leo Operations</b>, he runs campaign strategy, field operations and political media for candidates and causes across the country.</p><p class="pt">Before that he was State Organizing Director for Mike Bloomberg&rsquo;s 2020 campaign in Tennessee, State Project Director for BlackPAC, and a campaign manager from Nashville City Hall to San Diego County.</p><p class="pq">Fourteen years, twenty-five states, and the doors to prove it.</p><a class="pbtn" href="https://leooperations.com/">Visit Leo Operations &rarr;</a>', 'paper', 'The Strategist'),
+     page(4, f'<p class="pk">The ledger</p><h2 class="ph sm">Every claim comes with a <em>receipt.</em></h2><ul class="pled">{led}</ul>', 'paper', 'The Ledger'),
+     # spread 3
+     page(5, f'<p class="pk">The record</p><h2 class="ph sm">Fourteen years, <em>in the field.</em></h2><ul class="prec">{rows}</ul>', 'paper', 'The Record'),
+     page(6, f'<p class="pk red">Contact sheet</p><h2 class="ph">In the <em>room.</em></h2><div class="pgrid g2">{"".join(_ph(*r(n)) for n in ("Beyoncé","The Met Gala","JAY-Z","Jeezy"))}</div>', 'night', 'In the Room'),
+     # spread 4
+     page(7, f'<div class="pgrid g3">{"".join(_ph(*r(n)) for n in ("Killer Mike","Sen. Raphael Warnock","Patti LaBelle","Rev. Al Sharpton","Sen. Cory Booker","The White House"))}</div><p class="pd">From Beyonc&eacute; on stage to the Met Gala carpet. When the moment matters, he is the one holding the camera.</p>', 'night', 'In the Room'),
+     page(8, f'<p class="pk red">The screening room</p><h2 class="ph">The <em>Studio.</em></h2><p class="pd">He doesn&rsquo;t just run the campaign. He films it. Hover a film to see it move.</p><div class="pgrid g1">{_film(wall[0])}{_film(wall[1])}</div>', 'night', 'The Studio'),
+     # spread 5
+     page(9, f'<div class="pgrid g2 tall">{"".join(_film(w) for w in wall[2:6])}</div><a class="pbtn lt" href="https://www.youtube.com/@leooperations" target="_blank" rel="noopener">All films on YouTube &rarr;</a>', 'night', 'The Studio'),
+     page(10, f'<p class="pk">The archive</p><h2 class="ph"><span class="big">1,000+</span> events <em>photographed.</em></h2><div class="pgrid g3">{"".join(f"<figure class=bp>{_img(i)}</figure>" for i in arc_pick)}</div><a class="pbtn" href="https://rodwrightphotography.pixieset.com/" target="_blank" rel="noopener">Browse the galleries &rarr;</a>', 'paper', 'The Archive'),
+     # spread 6
+     page(11, f'<p class="pk red">Dispatch from Washington</p><h2 class="ph sm">CBC Foundation <em>Phoenix Awards.</em></h2><div class="pgrid g2">{"".join(f"<figure class=bp>{_img(i)}</figure>" for i in cbc_imgs[:4])}</div>', 'night', 'Dispatch'),
+     page(12, f'<div class="pimg" style="height:52%">{_img(dcc_imgs[0])}</div><p class="pk">Official media partner / Nov. 13, 2026</p><h2 class="ph sm">DC Chamber <em>Chamber&rsquo;s Choice Gala.</em></h2><p class="pt">Washington DC Magazine was the official media partner. Ahead of the night he interviewed honorees John Wall and Cora Masters Barry.</p>', 'paper', 'Dispatch'),
+     # spread 7
+     page(13, '<div class="pnp"><b>Washington DC Magazine</b><span>Politics / Culture / Sports / Community</span></div><p class="pk">The publisher</p><h2 class="ph sm">Covering Washington the way the people who live there <em>actually see it.</em></h2><p class="pt">Rodriquez Wright II is the publisher of Washington DC Magazine, an independent publication covering politics, culture, sports and community in the nation&rsquo;s capital.</p><a class="pbtn" href="https://www.washingtondcmagazine.com/author/rod/">Read his work &rarr;</a>', 'paper', 'The Publisher'),
+     page(14, f'<div class="pimg" style="height:48%">{_img(artist_img)}</div><h2 class="pr">ROD<i>212</i></h2><ul class="ptracks">{tracks}</ul><div class="plinks">{listen}</div>', 'night', 'The Artist'),
+     # spread 8
+     page(15, '<p class="pk red">Rod212 / &ldquo;Monday&rdquo;</p><button class="bf wide" data-yt="jHpVxPPFTg8" aria-label="Watch Monday"><img src="media/monday.jpg" alt="" loading="lazy"><video style="object-position:39% 32%" muted loop playsinline preload="none" data-src="media/monday.mp4" aria-hidden="true"></video><span class="bf-cap"><i>Official video</i><b>Monday</b></span></button><p class="pmil">1,000,000</p><p class="pd">views on one music video. And counting.</p>', 'night', 'The Artist'),
+     page(16, f'<p class="pk red">Now showing</p><h2 class="ph sm">Music <em>videos.</em></h2><div class="pgrid g2">{"".join(_reel(slide_by[t]) for t in ("On The Water","That\'s Crazy","Expensive Love","Be Scrolling") if t in slide_by)}</div>', 'night', 'The Artist'),
+     # spread 9
+     page(17, f'<p class="pk red">On TikTok</p><h2 class="ph sm">Their <em>soundtrack.</em></h2><div class="pstats">{stats}</div><div class="pgrid g3 toks">{toks}</div>', 'night', 'The Artist'),
+     page(18, f'<p class="pk">Clippings</p><h2 class="ph">In the <em>press.</em></h2><ul class="ppress">{press_l}</ul>', 'paper', 'Press'),
+     # spread 10
+     page(19, f'<p class="pk red">Now booking 2027</p><h2 class="ph sm">This site is the <em>pitch.</em></h2><ul class="psvc">{svc_l}</ul><a class="pbtn solid" href="#letters" data-u="rod" data-d="leooperations.com" data-s="New%20project%20with%20Rodriquez%20Wright%20II">Start your project &rarr;</a>', 'paper', 'Now Booking'),
+     page(20, f'<div class="pimg" style="height:44%">{_img(portrait)}</div><p class="pk">Letters</p><h2 class="ph sm">Let&rsquo;s build something <em>that wins.</em></h2><a class="pmail" href="#letters" data-u="rod" data-d="leooperations.com"><i>Campaigns and consulting</i><b>Leo Operations</b></a><a class="pmail" href="#letters" data-u="editor" data-d="washingtondcmagazine.com"><i>Press and interviews</i><b>Washington DC Magazine</b></a><div class="plinks dk">{socials}</div>', 'paper', 'Letters'),
+    ]
+    BACK = page(None, f'<div class="backc"><p class="pk">Issue No. II / Winter 2026</p><p class="bm">Wright<i>II</i></p><p class="pd">Campaign strategist. Magazine publisher. Recording artist. Nashville and Washington.</p><div class="bc2"><svg viewBox="0 0 93 40">{BARCODE}</svg><span>RW 0212 II</span></div></div>', 'night')
+    faces = [COVER] + P + [BACK]
+    leaves = []
+    for i in range(0, len(faces), 2):
+        f, b = faces[i], faces[i + 1]
+        leaves.append(f'<div class="leaf" data-i="{i//2}"><div class="face ff">{f}</div><div class="face fb">{b}</div></div>')
+    return f'''<section class="desk" id="desk" aria-label="Interactive issue">
+  <div class="desk-bg" aria-hidden="true"></div>
+  <div class="desk-intro"><h2>An interactive issue<br><em>you can explore.</em></h2><p>Click the cover to open it. Turn the pages, hover a film to see it move.</p></div>
+  <div class="stage" id="stage"><div class="book" id="book" data-open="0">{"".join(leaves)}</div></div>
+  <div class="desk-ctl" id="deskCtl"><button id="bkPrev" aria-label="Previous page">&larr;</button><span id="bkPg">Cover</span><button id="bkNext" aria-label="Next page">&rarr;</button></div>
+  <a class="desk-down" href="#ledger">Read the full issue &darr;</a>
+</section>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Issue reader"><button class="reader-x" id="readerX" aria-label="Close">&times;</button><div class="reader-track" id="readerTrack"></div></div>'''
+
+DESK_CSS = r"""
+/* ===== DESK + BOOK ===== */
+.rh.ondesk{background:transparent;border-color:transparent}
+.rh.ondesk .mono,.rh.ondesk nav a{color:#f2ece0}
+.desk{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#0b0a09;color:#f2ece0}
+.desk-bg{position:absolute;inset:-3%;background:#0b0a09 url(img/desk.jpg) 50% 50%/cover no-repeat;transform:scale(1.02)}
+@media (max-width:900px){.desk-bg{background-image:url(img/desk-sm.jpg)}}
+.desk::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+.desk-intro{position:absolute;z-index:3;top:clamp(80px,13vh,130px);left:var(--pad);max-width:420px}
+.desk-intro h2{font:400 clamp(28px,3vw,46px)/1.02 var(--serif);letter-spacing:-.02em}
+.desk-intro h2 em{color:#ff9a80}
+.desk-intro p{margin-top:10px;font-size:13px;color:#bdb4a3;max-width:34ch}
+.stage{position:absolute;inset:0;z-index:2;display:grid;place-items:center;perspective:2400px;perspective-origin:50% 30%}
+.book{--ph:min(76svh,780px,calc((100vw - 2*var(--pad))/1.5*.95));--pw:calc(var(--ph)*.75);position:absolute;left:50%;top:50%;margin:calc(var(--ph)*-.5) 0 0 calc(var(--pw)*-1);width:calc(var(--pw)*2);height:var(--ph);
+ transform-style:preserve-3d;transform:translateY(3svh) translateX(calc(var(--pw)*-.5));transition:transform 1.1s var(--ease)}
+.book[data-open="1"]{transform:translateY(3svh) translateX(0)}
+.book[data-end="1"]{transform:translateY(3svh) translateX(calc(var(--pw)*.5))}
+.book::before{content:"";position:absolute;left:50%;top:0;width:var(--pw);height:100%;box-shadow:0 40px 60px -10px rgba(0,0,0,.75),0 10px 18px rgba(0,0,0,.5);transform:translateZ(-2px);transition:left 1.1s var(--ease),width 1.1s var(--ease)}
+.book[data-open="1"]::before{left:0;width:100%}
+.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.fb{transform:rotateY(180deg)}
+.face.ff::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 8%)}
+.face.fb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,.18),rgba(0,0,0,0) 8%)}
+.leaf .cover,.rp .cover{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;box-shadow:none!important;margin:0!important}
+.leaf:first-child:not(.flipped):hover{transform:rotateY(-6deg)}
+/* pages */
+.pg{position:absolute;inset:0;container-type:size;padding:7cqw 7cqw 10cqw;display:flex;flex-direction:column;gap:2.6cqw;overflow:hidden}
+.pg.paper{background:#f3eee4;color:#15130f}
+.pg.night{background:#141210;color:#f2ece0}
+.pg-fol{position:absolute;left:7cqw;right:7cqw;bottom:3.6cqw;display:flex;justify-content:space-between;font:600 1.9cqw/1 var(--sans);font-stretch:75%;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.pk{font:600 2.3cqw/1.2 var(--sans);font-stretch:75%;letter-spacing:.2em;text-transform:uppercase;color:#6c6457}
+.night .pk{color:#bdb4a3}.pk.red{color:#c2351c}.night .pk.red{color:#ff8a70}
+.ph{font:400 11cqw/.92 var(--serif);letter-spacing:-.035em}
+.ph.sm{font-size:7.4cqw;line-height:1}
+.ph em{font-style:italic;color:#c2351c}.night .ph em{color:#ff8a70}
+.ph .big{display:block;font-size:16cqw;line-height:.9}
+.pd{font:italic 400 3.6cqw/1.35 var(--serif);opacity:.85}
+.pt{font:400 3.05cqw/1.5 var(--sans)}
+.pt b{font-weight:700}
+.drop::first-letter{float:left;font:italic 400 11cqw/.8 var(--serif);color:#c2351c;margin:.6cqw 1.4cqw 0 0}
+.pq{font:italic 400 4.6cqw/1.15 var(--serif);color:#c2351c;border-top:2px solid currentColor;padding-top:2cqw}
+.pbtn{align-self:flex-start;margin-top:auto;font:700 2.3cqw/1 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;padding:2.4cqw 3cqw}
+.pbtn.solid{background:#c2351c;border-color:#c2351c;color:#fff}
+.pbtn:hover{background:#15130f;color:#f3eee4;border-color:#15130f}.night .pbtn:hover{background:#f2ece0;color:#141210}
+.pimg{margin:-7cqw -7cqw 1cqw;flex:none;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.ptoc{list-style:none;border-top:2px solid #15130f}
+.ptoc button{width:100%;display:grid;grid-template-columns:9cqw 1fr;gap:0 2cqw;padding:2.2cqw 0;border-bottom:1px solid rgba(21,19,15,.15);cursor:pointer}
+.ptoc i{grid-row:span 2;font:italic 400 5.4cqw/1 var(--serif);color:#c2351c}
+.ptoc b{font:700 4cqw/1.1 var(--serif)}
+.ptoc span{font-size:2.5cqw;color:#6c6457}
+.ptoc button:hover b{color:#c2351c}
+.pled,.prec,.ppress,.psvc,.ptracks{list-style:none;border-top:2px solid currentColor}
+.pled li{display:grid;grid-template-columns:30cqw 1fr;gap:3cqw;align-items:baseline;padding:2cqw 0;border-bottom:1px solid rgba(21,19,15,.15)}
+.pled b{font:400 9cqw/.9 var(--serif);letter-spacing:-.04em}
+.pled span{font-size:2.7cqw;line-height:1.3}
+.prec li{display:grid;grid-template-columns:14cqw 1fr;gap:3cqw;padding:1.5cqw 0;border-bottom:1px solid rgba(21,19,15,.15);font-size:2.7cqw;line-height:1.3}
+.prec b{font:italic 400 4.4cqw/1 var(--serif);color:#c2351c}
+.pgrid{display:grid;gap:1.6cqw;min-height:0;flex:1;grid-auto-rows:1fr}
+.pgrid .bp,.pgrid .bf{aspect-ratio:auto;height:100%;min-height:0}
+.pled,.prec,.ppress,.psvc{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.ptoc{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.desk-intro{transition:opacity .5s}.desk.reading .desk-intro{opacity:0;pointer-events:none}
+.pgrid.g1{grid-template-columns:1fr;flex:1}.pgrid.g2{grid-template-columns:1fr 1fr}.pgrid.g3{grid-template-columns:1fr 1fr 1fr}
+.pgrid.g2.tall{flex:1;grid-auto-rows:1fr}
+.bp{position:relative;overflow:hidden;aspect-ratio:1;background:#000;margin:0}
+.g2 .bp{aspect-ratio:4/5}
+.bp img{width:100%;height:100%;object-fit:cover}
+.bp figcaption{position:absolute;left:0;right:0;bottom:0;padding:5cqw 2cqw 1.6cqw;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));color:#fff;display:flex;flex-direction:column}
+.bp figcaption b{font:700 2.8cqw/1.15 var(--serif)}.bp figcaption i{font-style:normal;font-size:2cqw;opacity:.8}
+.bf{position:relative;display:block;width:100%;overflow:hidden;background:#000;aspect-ratio:16/10;cursor:pointer}
+.bf.wide{aspect-ratio:16/9}
+.g1 .bf{aspect-ratio:auto;min-height:0;height:100%}
+.bf img,.bf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf video{opacity:0;transition:opacity .35s}.bf.playing video{opacity:1}
+.bf::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0) 60%)}
+.bf-cap{position:absolute;z-index:2;left:2.4cqw;right:2.4cqw;bottom:2cqw;display:flex;flex-direction:column;text-align:left}
+.bf-cap i{font:600 1.8cqw/1.2 var(--sans);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#ff8a70}
+.bf-cap b{font:700 3cqw/1.1 var(--serif);color:#fff}
+.pnp{display:flex;flex-direction:column;border-bottom:4px double currentColor;padding-bottom:2cqw}
+.pnp b{font:900 7.6cqw/1 var(--serif);letter-spacing:-.03em}
+.pnp span{font:600 2cqw/1.3 var(--sans);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:#6c6457}
+.pr{font:900 17cqw/.8 var(--serif);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #f2ece0}
+.pr i{font-style:italic;font-weight:400;-webkit-text-stroke:0;color:#ff8a70}
+.ptracks{border-color:rgba(242,236,224,.3)}
+.ptracks li{display:flex;justify-content:space-between;gap:2cqw;padding:1.4cqw 0;border-bottom:1px solid rgba(242,236,224,.14)}
+.ptracks b{font:700 3.2cqw/1.1 var(--serif)}.ptracks span{font:600 1.9cqw/1.6 var(--sans);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.plinks{display:flex;flex-wrap:wrap;gap:1.4cqw}
+.plinks a{font:700 1.9cqw/1 var(--sans);font-stretch:80%;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;padding:1.6cqw 2cqw;opacity:.9}
+.plinks a:hover{background:#f2ece0;color:#141210}.plinks.dk a:hover{background:#15130f;color:#f3eee4}
+.pmil{font:400 15cqw/.85 var(--serif);letter-spacing:-.05em;margin-top:2cqw}
+.pstats{display:flex;gap:6cqw}.pstats b{display:block;font:400 9cqw/.9 var(--serif)}.pstats span{font:600 1.9cqw/1 var(--sans);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.btok{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#000}
+.btok img{width:100%;height:100%;object-fit:cover}
+.btok span{position:absolute;left:0;right:0;bottom:0;padding:5cqw 1.6cqw 1.6cqw;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));font:700 2.2cqw/1.2 var(--serif);color:#fff;display:flex;flex-direction:column}
+.btok span i{font:500 1.8cqw/1.2 var(--sans);font-style:normal;opacity:.8}
+.ppress li a{display:flex;flex-direction:column;padding:1.8cqw 0;border-bottom:1px solid rgba(21,19,15,.15)}
+.ppress i,.psvc i{font:700 1.9cqw/1.2 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#c2351c}
+.ppress b{font:italic 400 3.5cqw/1.15 var(--serif)}
+.ppress a:hover b,.psvc a:hover b{color:#c2351c}
+.psvc li a{display:grid;grid-template-columns:7cqw 1fr;align-items:baseline;padding:1.9cqw 0;border-bottom:1px solid rgba(21,19,15,.15)}
+.psvc b{font:400 4.4cqw/1.1 var(--serif);letter-spacing:-.02em}
+.pmail{display:block;border-top:2px solid currentColor;padding:1.8cqw 0}
+.pmail i{display:block;font:700 1.9cqw/1.2 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#c2351c}
+.pmail b{font:400 5cqw/1.05 var(--serif)}
+.pmail:hover b{color:#c2351c}
+.backc{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4cqw}
+.bm{font:900 22cqw/.8 var(--serif);letter-spacing:-.05em}.bm i{font:italic 400 9cqw/1 var(--serif);color:#ff8a70;vertical-align:top}
+.bc2{background:#fff;color:#111;padding:2cqw 2.4cqw 1.4cqw}.bc2 svg{width:22cqw;display:block;fill:#111}.bc2 span{font:600 2cqw/1 var(--sans);letter-spacing:.12em}
+.desk-ctl{position:absolute;z-index:3;left:50%;bottom:clamp(20px,4vh,40px);transform:translateX(-50%);display:flex;align-items:center;gap:18px;color:#f2ece0;font:600 12px/1 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase}
+.desk-ctl button{width:44px;height:44px;border:1px solid rgba(242,236,224,.35);border-radius:50%;color:#f2ece0;font-size:18px;text-align:center;transition:background .2s}
+.desk-ctl button:hover{background:#f2ece0;color:#141210}
+.desk-ctl button:disabled{opacity:.3;pointer-events:none}
+.desk-down{position:absolute;z-index:3;right:var(--pad);bottom:clamp(28px,4.6vh,48px);font:600 12px/1 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;color:#bdb4a3}
+.desk-down:hover{color:#fff}
+/* mobile reader */
+.reader{position:fixed;inset:0;z-index:140;background:#0b0a09;display:none}
+.reader.open{display:block}
+.reader-x{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:28px;line-height:1;text-align:center}
+.reader-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:56px 16px 24px;align-items:center}
+.reader-track .rp{position:relative;flex:0 0 calc(100vw - 32px);aspect-ratio:3/4;max-height:100%;scroll-snap-align:center;overflow:hidden}
+@media (max-width:760px){
+ .desk{min-height:560px}
+ .desk-intro{top:76px;max-width:none;right:var(--pad)}
+ .desk-intro h2{font-size:26px}
+ .book{--ph:min(58svh,calc((100vw - 64px)/.75));transform:translateY(7svh) translateX(calc(var(--pw)*-.5))}
+ .desk-ctl{display:none}
+ .desk-down{left:50%;right:auto;transform:translateX(-50%);bottom:20px}
+}
+@media (prefers-reduced-motion: reduce){.leaf,.book{transition:none!important}}
+"""
+
+DESK_JS = r"""
+<script>
+(function(){
+  var book=document.getElementById('book');if(!book)return;
+  var leaves=[].slice.call(book.querySelectorAll('.leaf')),N=leaves.length,cur=0;
+  var pg=document.getElementById('bkPg'),prev=document.getElementById('bkPrev'),next=document.getElementById('bkNext');
+  var mobile=window.matchMedia('(max-width:760px)');
+  function z(){leaves.forEach(function(l,i){l.style.zIndex=i<cur?(i+1):(N-i+N)})}
+  function label(){pg.textContent=cur===0?'Cover':(cur===N?'Back cover':('Pages '+(2*cur-1)+' to '+(2*cur)));prev.disabled=cur===0;next.disabled=cur===N}
+  function go(n){n=Math.max(0,Math.min(N,n));if(n===cur)return;var dir=n>cur?1:-1;
+    while(cur!==n){var l=leaves[dir>0?cur:cur-1];l.style.zIndex=3*N;l.classList.toggle('flipped',dir>0);cur+=dir}
+    book.dataset.open=(cur>0&&cur<N)?'1':'0';document.getElementById('desk').classList.toggle('reading',cur>0);book.dataset.end=cur===N?'1':'0';label();setTimeout(z,520);
+    book.querySelectorAll('video').forEach(function(v){v.pause()});}
+  z();label();
+  window.__book={go:go};
+  leaves.forEach(function(l,i){l.addEventListener('click',function(ev){
+    if(ev.target.closest('a,button,[data-yt]'))return;
+    if(mobile.matches){openReader(i===0?0:2*i-1);return}
+    if(l.classList.contains('flipped'))go(i);else go(i+1)})});
+  prev.addEventListener('click',function(){go(cur-1)});next.addEventListener('click',function(){go(cur+1)});
+  document.addEventListener('keydown',function(e){var r=book.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+  book.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(ev){ev.stopPropagation();go(+b.dataset.go)})});
+  // hover-to-play films inside the book
+  var hover=window.matchMedia('(hover:hover)').matches;
+  book.querySelectorAll('.bf').forEach(function(t){var v=t.querySelector('video');if(!v||!hover)return;
+    t.addEventListener('mouseenter',function(){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});t.classList.add('playing')});
+    t.addEventListener('mouseleave',function(){v.pause();t.classList.remove('playing')})});
+  // desk parallax with the pointer
+  var bg=document.querySelector('.desk-bg'),st=document.getElementById('stage');
+  if(hover&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    window.addEventListener('mousemove',function(e){if(scrollY>innerHeight)return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+      bg.style.transform='scale(1.04) translate('+(-x*14)+'px,'+(-y*10)+'px)';st.style.transform='translate('+(x*8)+'px,'+(y*6)+'px)'},{passive:true});}
+  // mobile reader: pages as swipeable cards
+  var rd=document.getElementById('reader'),tr=document.getElementById('readerTrack'),built=false;
+  function openReader(idx){if(!built){book.querySelectorAll('.face').forEach(function(f){var d=document.createElement('div');d.className='rp';d.innerHTML=f.innerHTML;tr.appendChild(d)});built=true;
+      tr.querySelectorAll('.hero-vid').forEach(function(v){v.remove()});tr.querySelectorAll('.mast *,.mast,.cv-top,.cl-r li,.cl-l > *,.bc').forEach(function(x){x.style.opacity='';x.style.transform='';x.style.visibility=''});}
+    rd.classList.add('open');document.body.style.overflow='hidden';var c=tr.children[idx];if(c)tr.scrollLeft=c.offsetLeft-16;}
+  document.getElementById('readerX').addEventListener('click',function(){rd.classList.remove('open');document.body.style.overflow=''});
+  // header style over the desk
+  var rh=document.getElementById('rh');function hd(){rh.classList.toggle('ondesk',scrollY<innerHeight-70)}hd();window.addEventListener('scroll',hd,{passive:true});
+})();
+</script>"""
+
+
 def build():
     names = ''.join(f'<span>{e(n)}</span>' for n in room_names) * 2
     camp = ''.join(f'<li>{e(c)}</li>' for c in campaigns)
@@ -571,47 +858,7 @@ def build():
 </header>
 
 <main id="top">
-<section class="spread" aria-label="Cover">
-  <aside class="toc" aria-label="In this issue">
-    <h2>In this issue</h2>
-    <ol>
-      <li><a href="#strategist"><span class="pg">06</span><b>The Strategist</b><i>Fourteen years, 25 states, one firm</i></a></li>
-      <li><a href="#studio"><span class="pg">10</span><b>The Studio</b><i>He doesn't just run the campaign. He films it.</i></a></li>
-      <li><a href="#archive"><span class="pg">14</span><b>The Archive</b><i>1,000+ events, from swearing-ins to galas</i></a></li>
-      <li><a href="#publisher"><span class="pg">20</span><b>The Publisher</b><i>Washington DC Magazine</i></a></li>
-      <li><a href="#artist"><span class="pg">24</span><b>The Artist</b><i>Rod212 and Monday's million</i></a></li>
-      <li><a href="#hire"><span class="pg">32</span><b>Now Booking</b><i>Websites, films, campaigns</i></a></li>
-    </ol>
-  </aside>
-
-  <div class="cover-wrap">
-    <article class="cover" id="cover">
-      <div class="cover-media"><img width="1466" height="2200" src="img/hero.jpg" alt="Rodriquez Wright II seated on a bench in a dark art gallery, wearing a black tuxedo, chin resting on his fist" fetchpriority="high"><video class="hero-vid" muted loop playsinline preload="none" poster="img/hero.jpg" data-hero="img/hero-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
-      <div class="cv-top"><span>Nashville / Washington</span><span>Issue No. II</span><span>Winter 2026</span></div>
-      <h1 class="mast"><span class="first">Rodriquez</span><span class="row"><span class="word">Wright</span><span class="ii">II</span></span></h1>
-      <ul class="cl-r" aria-label="Highlights">
-        <li><b>Campaigns</b>650K doors knocked</li>
-        <li><b>Media</b>1,000+ events shot</li>
-        <li><b>Music</b>1M views on Monday</li>
-      </ul>
-      <div class="cl-l">
-        <span class="tag">The cover story</span>
-        <p class="big">The strategist Nashville voters <em>never see</em></p>
-        <p class="sm">Plus: the publisher of Washington DC Magazine, and Rod212 on a million views.</p>
-      </div>
-      <div class="bc" aria-hidden="true"><svg viewBox="0 0 93 40">{BARCODE}</svg><span>RW 0212 II</span></div>
-    </article>
-  </div>
-
-  <aside class="side" aria-label="By the numbers">
-    <h2>By the numbers</h2>
-    <div class="st"><b>650K<sup>+</sup></b><span>Doors knocked by field programs he built and led</span></div>
-    <div class="st"><b>25</b><span>States of campaign, ballot and organizing work</span></div>
-    <div class="st"><b>1,000<sup>+</sup></b><span>Events photographed, swearing-ins to galas</span></div>
-    <div class="st"><b>1M</b><span>Views on one Rod212 music video</span></div>
-    <p class="sig">Campaign strategist, magazine publisher, recording artist. Nashville, Tennessee.</p>
-  </aside>
-</section>
+{section_desk()}
 
 {section_ledger()}
 
@@ -769,7 +1016,7 @@ def build():
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player"><button class="lb-x" id="lbX" aria-label="Close video">&times;</button><div class="lb-frame" id="lbF"></div><a class="lb-yt" id="lbY" href="#" target="_blank" rel="noopener">Open on YouTube &rarr;</a></div>
 '''
-    return head + '<style>' + CSS + '</style>\n</head>\n<body>\n' + body + SCRIPT + '\n</body>\n</html>\n'
+    return head + '<style>' + CSS + DESK_CSS + '</style>\n</head>\n<body>\n' + body + SCRIPT + DESK_JS + '\n</body>\n</html>\n'
 
 SCRIPT = r"""
 <script>
@@ -833,20 +1080,11 @@ SCRIPT = r"""
 
   // cover drops onto the desk
   var tl=gsap.timeline({defaults:{ease:'expo.out'}});
-  tl.from(cover,{y:70,rotateX:14,rotateZ:-2.5,opacity:0,duration:1.6,onComplete:function(){cover.classList.add('shine')}})
+  tl.from('#stage',{opacity:0,duration:1.4,onComplete:function(){cover.classList.add('shine')}}).from('.desk-intro > *',{opacity:0,y:16,stagger:.1,duration:1},.4)
     .from('.mast .word',{yPercent:35,opacity:0,duration:1.3},.35)
     .from('.mast .first, .mast .ii, .cv-top',{opacity:0,y:-10,duration:.9},.6)
     .from('.cl-r li, .cl-l > *, .bc',{opacity:0,y:18,stagger:.07,duration:.9},.8)
-    .from('.toc li, .side .st, .toc h2, .side h2, .side .sig',{opacity:0,x:function(i,el){return el.closest('.toc')?-24:24},stagger:.05,duration:1},.7);
-
-  // cover tilts with the pointer (desktop)
-  if(window.matchMedia('(hover:hover) and (min-width:1181px)').matches){
-    var rx=gsap.quickTo(cover,'rotateX',{duration:.8,ease:'power3'}),ry=gsap.quickTo(cover,'rotateY',{duration:.8,ease:'power3'});
-    window.addEventListener('mousemove',function(e){if(window.scrollY>innerHeight)return;ry((e.clientX/innerWidth-.5)*7);rx(-(e.clientY/innerHeight-.5)*5)},{passive:true});
-  }
-  // cover lifts away as you scroll
-  gsap.to('.cover-wrap',{yPercent:-8,scale:.96,ease:'none',scrollTrigger:{trigger:'.spread',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.cover-media',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.spread',start:'top top',end:'bottom top',scrub:true}});
+;
 
   // headlines rise in
   gsap.utils.toArray('.hed').forEach(function(h){gsap.from(h,{yPercent:18,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});

@@ -418,6 +418,138 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
  *,*::before,*::after{animation:none!important;transition:none!important}
  .cover-media video{display:none}
 }
+
+/* ===== DESK + BOOK ===== */
+.rh.ondesk{background:transparent;border-color:transparent}
+.rh.ondesk .mono,.rh.ondesk nav a{color:#f2ece0}
+.desk{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#0b0a09;color:#f2ece0}
+.desk-bg{position:absolute;inset:-3%;background:#0b0a09 url(img/desk.jpg) 50% 50%/cover no-repeat;transform:scale(1.02)}
+@media (max-width:900px){.desk-bg{background-image:url(img/desk-sm.jpg)}}
+.desk::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+.desk-intro{position:absolute;z-index:3;top:clamp(80px,13vh,130px);left:var(--pad);max-width:420px}
+.desk-intro h2{font:400 clamp(28px,3vw,46px)/1.02 var(--serif);letter-spacing:-.02em}
+.desk-intro h2 em{color:#ff9a80}
+.desk-intro p{margin-top:10px;font-size:13px;color:#bdb4a3;max-width:34ch}
+.stage{position:absolute;inset:0;z-index:2;display:grid;place-items:center;perspective:2400px;perspective-origin:50% 30%}
+.book{--ph:min(76svh,780px,calc((100vw - 2*var(--pad))/1.5*.95));--pw:calc(var(--ph)*.75);position:absolute;left:50%;top:50%;margin:calc(var(--ph)*-.5) 0 0 calc(var(--pw)*-1);width:calc(var(--pw)*2);height:var(--ph);
+ transform-style:preserve-3d;transform:translateY(3svh) translateX(calc(var(--pw)*-.5));transition:transform 1.1s var(--ease)}
+.book[data-open="1"]{transform:translateY(3svh) translateX(0)}
+.book[data-end="1"]{transform:translateY(3svh) translateX(calc(var(--pw)*.5))}
+.book::before{content:"";position:absolute;left:50%;top:0;width:var(--pw);height:100%;box-shadow:0 40px 60px -10px rgba(0,0,0,.75),0 10px 18px rgba(0,0,0,.5);transform:translateZ(-2px);transition:left 1.1s var(--ease),width 1.1s var(--ease)}
+.book[data-open="1"]::before{left:0;width:100%}
+.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.fb{transform:rotateY(180deg)}
+.face.ff::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 8%)}
+.face.fb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,.18),rgba(0,0,0,0) 8%)}
+.leaf .cover,.rp .cover{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;box-shadow:none!important;margin:0!important}
+.leaf:first-child:not(.flipped):hover{transform:rotateY(-6deg)}
+/* pages */
+.pg{position:absolute;inset:0;container-type:size;padding:7cqw 7cqw 10cqw;display:flex;flex-direction:column;gap:2.6cqw;overflow:hidden}
+.pg.paper{background:#f3eee4;color:#15130f}
+.pg.night{background:#141210;color:#f2ece0}
+.pg-fol{position:absolute;left:7cqw;right:7cqw;bottom:3.6cqw;display:flex;justify-content:space-between;font:600 1.9cqw/1 var(--sans);font-stretch:75%;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.pk{font:600 2.3cqw/1.2 var(--sans);font-stretch:75%;letter-spacing:.2em;text-transform:uppercase;color:#6c6457}
+.night .pk{color:#bdb4a3}.pk.red{color:#c2351c}.night .pk.red{color:#ff8a70}
+.ph{font:400 11cqw/.92 var(--serif);letter-spacing:-.035em}
+.ph.sm{font-size:7.4cqw;line-height:1}
+.ph em{font-style:italic;color:#c2351c}.night .ph em{color:#ff8a70}
+.ph .big{display:block;font-size:16cqw;line-height:.9}
+.pd{font:italic 400 3.6cqw/1.35 var(--serif);opacity:.85}
+.pt{font:400 3.05cqw/1.5 var(--sans)}
+.pt b{font-weight:700}
+.drop::first-letter{float:left;font:italic 400 11cqw/.8 var(--serif);color:#c2351c;margin:.6cqw 1.4cqw 0 0}
+.pq{font:italic 400 4.6cqw/1.15 var(--serif);color:#c2351c;border-top:2px solid currentColor;padding-top:2cqw}
+.pbtn{align-self:flex-start;margin-top:auto;font:700 2.3cqw/1 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;padding:2.4cqw 3cqw}
+.pbtn.solid{background:#c2351c;border-color:#c2351c;color:#fff}
+.pbtn:hover{background:#15130f;color:#f3eee4;border-color:#15130f}.night .pbtn:hover{background:#f2ece0;color:#141210}
+.pimg{margin:-7cqw -7cqw 1cqw;flex:none;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.ptoc{list-style:none;border-top:2px solid #15130f}
+.ptoc button{width:100%;display:grid;grid-template-columns:9cqw 1fr;gap:0 2cqw;padding:2.2cqw 0;border-bottom:1px solid rgba(21,19,15,.15);cursor:pointer}
+.ptoc i{grid-row:span 2;font:italic 400 5.4cqw/1 var(--serif);color:#c2351c}
+.ptoc b{font:700 4cqw/1.1 var(--serif)}
+.ptoc span{font-size:2.5cqw;color:#6c6457}
+.ptoc button:hover b{color:#c2351c}
+.pled,.prec,.ppress,.psvc,.ptracks{list-style:none;border-top:2px solid currentColor}
+.pled li{display:grid;grid-template-columns:30cqw 1fr;gap:3cqw;align-items:baseline;padding:2cqw 0;border-bottom:1px solid rgba(21,19,15,.15)}
+.pled b{font:400 9cqw/.9 var(--serif);letter-spacing:-.04em}
+.pled span{font-size:2.7cqw;line-height:1.3}
+.prec li{display:grid;grid-template-columns:14cqw 1fr;gap:3cqw;padding:1.5cqw 0;border-bottom:1px solid rgba(21,19,15,.15);font-size:2.7cqw;line-height:1.3}
+.prec b{font:italic 400 4.4cqw/1 var(--serif);color:#c2351c}
+.pgrid{display:grid;gap:1.6cqw;min-height:0;flex:1;grid-auto-rows:1fr}
+.pgrid .bp,.pgrid .bf{aspect-ratio:auto;height:100%;min-height:0}
+.pled,.prec,.ppress,.psvc{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.ptoc{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.desk-intro{transition:opacity .5s}.desk.reading .desk-intro{opacity:0;pointer-events:none}
+.pgrid.g1{grid-template-columns:1fr;flex:1}.pgrid.g2{grid-template-columns:1fr 1fr}.pgrid.g3{grid-template-columns:1fr 1fr 1fr}
+.pgrid.g2.tall{flex:1;grid-auto-rows:1fr}
+.bp{position:relative;overflow:hidden;aspect-ratio:1;background:#000;margin:0}
+.g2 .bp{aspect-ratio:4/5}
+.bp img{width:100%;height:100%;object-fit:cover}
+.bp figcaption{position:absolute;left:0;right:0;bottom:0;padding:5cqw 2cqw 1.6cqw;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));color:#fff;display:flex;flex-direction:column}
+.bp figcaption b{font:700 2.8cqw/1.15 var(--serif)}.bp figcaption i{font-style:normal;font-size:2cqw;opacity:.8}
+.bf{position:relative;display:block;width:100%;overflow:hidden;background:#000;aspect-ratio:16/10;cursor:pointer}
+.bf.wide{aspect-ratio:16/9}
+.g1 .bf{aspect-ratio:auto;min-height:0;height:100%}
+.bf img,.bf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf video{opacity:0;transition:opacity .35s}.bf.playing video{opacity:1}
+.bf::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0) 60%)}
+.bf-cap{position:absolute;z-index:2;left:2.4cqw;right:2.4cqw;bottom:2cqw;display:flex;flex-direction:column;text-align:left}
+.bf-cap i{font:600 1.8cqw/1.2 var(--sans);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#ff8a70}
+.bf-cap b{font:700 3cqw/1.1 var(--serif);color:#fff}
+.pnp{display:flex;flex-direction:column;border-bottom:4px double currentColor;padding-bottom:2cqw}
+.pnp b{font:900 7.6cqw/1 var(--serif);letter-spacing:-.03em}
+.pnp span{font:600 2cqw/1.3 var(--sans);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:#6c6457}
+.pr{font:900 17cqw/.8 var(--serif);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #f2ece0}
+.pr i{font-style:italic;font-weight:400;-webkit-text-stroke:0;color:#ff8a70}
+.ptracks{border-color:rgba(242,236,224,.3)}
+.ptracks li{display:flex;justify-content:space-between;gap:2cqw;padding:1.4cqw 0;border-bottom:1px solid rgba(242,236,224,.14)}
+.ptracks b{font:700 3.2cqw/1.1 var(--serif)}.ptracks span{font:600 1.9cqw/1.6 var(--sans);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.plinks{display:flex;flex-wrap:wrap;gap:1.4cqw}
+.plinks a{font:700 1.9cqw/1 var(--sans);font-stretch:80%;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;padding:1.6cqw 2cqw;opacity:.9}
+.plinks a:hover{background:#f2ece0;color:#141210}.plinks.dk a:hover{background:#15130f;color:#f3eee4}
+.pmil{font:400 15cqw/.85 var(--serif);letter-spacing:-.05em;margin-top:2cqw}
+.pstats{display:flex;gap:6cqw}.pstats b{display:block;font:400 9cqw/.9 var(--serif)}.pstats span{font:600 1.9cqw/1 var(--sans);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.btok{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#000}
+.btok img{width:100%;height:100%;object-fit:cover}
+.btok span{position:absolute;left:0;right:0;bottom:0;padding:5cqw 1.6cqw 1.6cqw;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));font:700 2.2cqw/1.2 var(--serif);color:#fff;display:flex;flex-direction:column}
+.btok span i{font:500 1.8cqw/1.2 var(--sans);font-style:normal;opacity:.8}
+.ppress li a{display:flex;flex-direction:column;padding:1.8cqw 0;border-bottom:1px solid rgba(21,19,15,.15)}
+.ppress i,.psvc i{font:700 1.9cqw/1.2 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#c2351c}
+.ppress b{font:italic 400 3.5cqw/1.15 var(--serif)}
+.ppress a:hover b,.psvc a:hover b{color:#c2351c}
+.psvc li a{display:grid;grid-template-columns:7cqw 1fr;align-items:baseline;padding:1.9cqw 0;border-bottom:1px solid rgba(21,19,15,.15)}
+.psvc b{font:400 4.4cqw/1.1 var(--serif);letter-spacing:-.02em}
+.pmail{display:block;border-top:2px solid currentColor;padding:1.8cqw 0}
+.pmail i{display:block;font:700 1.9cqw/1.2 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#c2351c}
+.pmail b{font:400 5cqw/1.05 var(--serif)}
+.pmail:hover b{color:#c2351c}
+.backc{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4cqw}
+.bm{font:900 22cqw/.8 var(--serif);letter-spacing:-.05em}.bm i{font:italic 400 9cqw/1 var(--serif);color:#ff8a70;vertical-align:top}
+.bc2{background:#fff;color:#111;padding:2cqw 2.4cqw 1.4cqw}.bc2 svg{width:22cqw;display:block;fill:#111}.bc2 span{font:600 2cqw/1 var(--sans);letter-spacing:.12em}
+.desk-ctl{position:absolute;z-index:3;left:50%;bottom:clamp(20px,4vh,40px);transform:translateX(-50%);display:flex;align-items:center;gap:18px;color:#f2ece0;font:600 12px/1 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase}
+.desk-ctl button{width:44px;height:44px;border:1px solid rgba(242,236,224,.35);border-radius:50%;color:#f2ece0;font-size:18px;text-align:center;transition:background .2s}
+.desk-ctl button:hover{background:#f2ece0;color:#141210}
+.desk-ctl button:disabled{opacity:.3;pointer-events:none}
+.desk-down{position:absolute;z-index:3;right:var(--pad);bottom:clamp(28px,4.6vh,48px);font:600 12px/1 var(--sans);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;color:#bdb4a3}
+.desk-down:hover{color:#fff}
+/* mobile reader */
+.reader{position:fixed;inset:0;z-index:140;background:#0b0a09;display:none}
+.reader.open{display:block}
+.reader-x{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:28px;line-height:1;text-align:center}
+.reader-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:56px 16px 24px;align-items:center}
+.reader-track .rp{position:relative;flex:0 0 calc(100vw - 32px);aspect-ratio:3/4;max-height:100%;scroll-snap-align:center;overflow:hidden}
+@media (max-width:760px){
+ .desk{min-height:560px}
+ .desk-intro{top:76px;max-width:none;right:var(--pad)}
+ .desk-intro h2{font-size:26px}
+ .book{--ph:min(58svh,calc((100vw - 64px)/.75));transform:translateY(7svh) translateX(calc(var(--pw)*-.5))}
+ .desk-ctl{display:none}
+ .desk-down{left:50%;right:auto;transform:translateX(-50%);bottom:20px}
+}
+@media (prefers-reduced-motion: reduce){.leaf,.book{transition:none!important}}
 </style>
 </head>
 <body>
@@ -430,47 +562,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 </header>
 
 <main id="top">
-<section class="spread" aria-label="Cover">
-  <aside class="toc" aria-label="In this issue">
-    <h2>In this issue</h2>
-    <ol>
-      <li><a href="#strategist"><span class="pg">06</span><b>The Strategist</b><i>Fourteen years, 25 states, one firm</i></a></li>
-      <li><a href="#studio"><span class="pg">10</span><b>The Studio</b><i>He doesn't just run the campaign. He films it.</i></a></li>
-      <li><a href="#archive"><span class="pg">14</span><b>The Archive</b><i>1,000+ events, from swearing-ins to galas</i></a></li>
-      <li><a href="#publisher"><span class="pg">20</span><b>The Publisher</b><i>Washington DC Magazine</i></a></li>
-      <li><a href="#artist"><span class="pg">24</span><b>The Artist</b><i>Rod212 and Monday's million</i></a></li>
-      <li><a href="#hire"><span class="pg">32</span><b>Now Booking</b><i>Websites, films, campaigns</i></a></li>
-    </ol>
-  </aside>
-
-  <div class="cover-wrap">
-    <article class="cover" id="cover">
+<section class="desk" id="desk" aria-label="Interactive issue">
+  <div class="desk-bg" aria-hidden="true"></div>
+  <div class="desk-intro"><h2>An interactive issue<br><em>you can explore.</em></h2><p>Click the cover to open it. Turn the pages, hover a film to see it move.</p></div>
+  <div class="stage" id="stage"><div class="book" id="book" data-open="0"><div class="leaf" data-i="0"><div class="face ff"><article class="cover" id="cover" aria-label="Cover: open the issue">
       <div class="cover-media"><img width="1466" height="2200" src="img/hero.jpg" alt="Rodriquez Wright II seated on a bench in a dark art gallery, wearing a black tuxedo, chin resting on his fist" fetchpriority="high"><video class="hero-vid" muted loop playsinline preload="none" poster="img/hero.jpg" data-hero="img/hero-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
       <div class="cv-top"><span>Nashville / Washington</span><span>Issue No. II</span><span>Winter 2026</span></div>
       <h1 class="mast"><span class="first">Rodriquez</span><span class="row"><span class="word">Wright</span><span class="ii">II</span></span></h1>
-      <ul class="cl-r" aria-label="Highlights">
-        <li><b>Campaigns</b>650K doors knocked</li>
-        <li><b>Media</b>1,000+ events shot</li>
-        <li><b>Music</b>1M views on Monday</li>
-      </ul>
-      <div class="cl-l">
-        <span class="tag">The cover story</span>
-        <p class="big">The strategist Nashville voters <em>never see</em></p>
-        <p class="sm">Plus: the publisher of Washington DC Magazine, and Rod212 on a million views.</p>
-      </div>
+      <ul class="cl-r" aria-label="Highlights"><li><b>Campaigns</b>650K doors knocked</li><li><b>Media</b>1,000+ events shot</li><li><b>Music</b>1M views on Monday</li></ul>
+      <div class="cl-l"><span class="tag">The cover story</span><p class="big">The strategist Nashville voters <em>never see</em></p><p class="sm">Plus: the publisher of Washington DC Magazine, and Rod212 on a million views.</p></div>
       <div class="bc" aria-hidden="true"><svg viewBox="0 0 93 40"><rect x="0" y="0" width="2" height="40"/><rect x="4" y="0" width="1" height="40"/><rect x="7" y="0" width="3" height="40"/><rect x="12" y="0" width="1" height="40"/><rect x="15" y="0" width="2" height="40"/><rect x="19" y="0" width="1" height="40"/><rect x="22" y="0" width="1" height="40"/><rect x="25" y="0" width="3" height="40"/><rect x="30" y="0" width="2" height="40"/><rect x="34" y="0" width="1" height="40"/><rect x="37" y="0" width="2" height="40"/><rect x="41" y="0" width="3" height="40"/><rect x="46" y="0" width="1" height="40"/><rect x="49" y="0" width="2" height="40"/><rect x="53" y="0" width="1" height="40"/><rect x="56" y="0" width="3" height="40"/><rect x="61" y="0" width="1" height="40"/><rect x="64" y="0" width="2" height="40"/><rect x="68" y="0" width="1" height="40"/><rect x="71" y="0" width="2" height="40"/><rect x="75" y="0" width="3" height="40"/><rect x="80" y="0" width="1" height="40"/><rect x="83" y="0" width="2" height="40"/><rect x="87" y="0" width="1" height="40"/><rect x="90" y="0" width="3" height="40"/></svg><span>RW 0212 II</span></div>
-    </article>
-  </div>
-
-  <aside class="side" aria-label="By the numbers">
-    <h2>By the numbers</h2>
-    <div class="st"><b>650K<sup>+</sup></b><span>Doors knocked by field programs he built and led</span></div>
-    <div class="st"><b>25</b><span>States of campaign, ballot and organizing work</span></div>
-    <div class="st"><b>1,000<sup>+</sup></b><span>Events photographed, swearing-ins to galas</span></div>
-    <div class="st"><b>1M</b><span>Views on one Rod212 music video</span></div>
-    <p class="sig">Campaign strategist, magazine publisher, recording artist. Nashville, Tennessee.</p>
-  </aside>
+    </article></div><div class="face fb"><div class="pg paper"><p class="pk">In this issue</p><h2 class="ph">Contents</h2><ol class="ptoc"><li><button data-go="1"><i>02</i><b>The Strategist</b><span>Fourteen years, 25 states</span></button></li><li><button data-go="2"><i>04</i><b>The Ledger</b><span>Receipts, not adjectives</span></button></li><li><button data-go="3"><i>06</i><b>In the Room</b><span>Shot by Rod Wright</span></button></li><li><button data-go="4"><i>08</i><b>The Studio</b><span>He films it</span></button></li><li><button data-go="5"><i>10</i><b>The Archive</b><span>1,000+ events</span></button></li><li><button data-go="7"><i>13</i><b>The Publisher</b><span>Washington DC Magazine</span></button></li><li><button data-go="7"><i>14</i><b>Rod212</b><span>Monday and a million</span></button></li><li><button data-go="10"><i>19</i><b>Now Booking</b><span>Work with me</span></button></li></ol><div class="pg-fol"><span>01</span><span>Contents</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="1"><div class="face ff"><div class="pg night"><div class="pimg" style="height:58%"><img src="img/hall.jpg" alt="Rodriquez Wright II seated alone in a lecture hall of wooden seats" style="object-position:48% 20%;transform-origin:48% 20%" width="2400" height="1600" loading="lazy"></div><p class="pk red">Feature / The cover story</p><h2 class="ph">The <em>Strategist.</em></h2><p class="pd">Every empty seat is a voter someone still has to reach.</p><div class="pg-fol"><span>02</span><span>The Strategist</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg paper"><p class="pt drop">He started as a legislative intern in the Tennessee State Senate. He built from there.</p><p class="pt">As founder of <b>Leo Operations</b>, he runs campaign strategy, field operations and political media for candidates and causes across the country.</p><p class="pt">Before that he was State Organizing Director for Mike Bloomberg&rsquo;s 2020 campaign in Tennessee, State Project Director for BlackPAC, and a campaign manager from Nashville City Hall to San Diego County.</p><p class="pq">Fourteen years, twenty-five states, and the doors to prove it.</p><a class="pbtn" href="https://leooperations.com/">Visit Leo Operations &rarr;</a><div class="pg-fol"><span>03</span><span>The Strategist</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="2"><div class="face ff"><div class="pg paper"><p class="pk">The ledger</p><h2 class="ph sm">Every claim comes with a <em>receipt.</em></h2><ul class="pled"><li><b>650K</b><span>Doors knocked by field programs he built and led</span></li><li><b>228K</b><span>Voter calls in one statewide presidential program</span></li><li><b>25</b><span>States of campaign, ballot and organizing work</span></li><li><b>40+</b><span>Campaigns, officials and causes served</span></li><li><b>1,000+</b><span>Events photographed, swearing-ins to galas</span></li></ul><div class="pg-fol"><span>04</span><span>The Ledger</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg paper"><p class="pk">The record</p><h2 class="ph sm">Fourteen years, <em>in the field.</em></h2><ul class="prec"><li><b>2012</b><span>Legislative Intern, Tennessee State Senate</span></li><li><b>2015</b><span>Campaign Manager, Howard Gentry for Mayor of Nashville</span></li><li><b>2016</b><span>Nevada Together and Illinois Together</span></li><li><b>2017</b><span>Campaign Manager, Omar Passons for San Diego County Supervisor</span></li><li><b>2018</b><span>State Project Director, BlackPAC Tennessee</span></li><li><b>2019</b><span>Founds Leo Operations</span></li><li><b>2020</b><span>State Organizing Director, Mike Bloomberg 2020, Tennessee</span></li><li><b>2023</b><span>The at-large sweep</span></li><li><b>Now</b><span>Publisher, Washington DC Magazine</span></li></ul><div class="pg-fol"><span>05</span><span>The Record</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="3"><div class="face ff"><div class="pg night"><p class="pk red">Contact sheet</p><h2 class="ph">In the <em>room.</em></h2><div class="pgrid g2"><figure class="bp"><img src="ig/beyonce.jpg" alt="Beyoncé, photographed by Rodriquez Wright II" style="object-position:47% 24%;transform-origin:47% 24%" width="434" height="777" loading="lazy"><figcaption><b>Beyoncé</b><i>Live in Nashville</i></figcaption></figure><figure class="bp"><img src="ig/metgala.jpg" alt="The Met Gala, photographed by Rodriquez Wright II" style="object-position:41% 24%;transform-origin:41% 24%" width="1165" height="777" loading="lazy"><figcaption><b>The Met Gala</b><i>Steph and Ayesha Curry, New York</i></figcaption></figure><figure class="bp"><img src="ig/jayz.jpg" alt="JAY-Z, photographed by Rodriquez Wright II" style="object-position:20% 17%;transform-origin:20% 17%" width="620" height="777" loading="lazy"><figcaption><b>JAY-Z</b><i>The Book of Clarence screening</i></figcaption></figure><figure class="bp"><img src="ig/jeezy.jpg" alt="Jeezy, photographed by Rodriquez Wright II" style="object-position:25% 39%;transform-origin:25% 39%" width="580" height="777" loading="lazy"><figcaption><b>Jeezy</b><i>TSU Homecoming</i></figcaption></figure></div><div class="pg-fol"><span>06</span><span>In the Room</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg night"><div class="pgrid g3"><figure class="bp"><img src="ig/killermike.jpg" alt="Rodriquez Wright II interviewing Killer Mike at a Josh Weil for Congress event" style="object-position:46% 30%;transform-origin:46% 30%" width="1400" height="931" loading="lazy"><figcaption><b>Killer Mike</b><i>On the mic, Josh Weil for Congress</i></figcaption></figure><figure class="bp"><img src="ig/warnock.jpg" alt="Sen. Raphael Warnock, photographed by Rodriquez Wright II" style="object-position:23% 46%;transform-origin:23% 46%" width="1165" height="777" loading="lazy"><figcaption><b>Sen. Raphael Warnock</b><i>On the trail, Atlanta</i></figcaption></figure><figure class="bp"><img src="ig/patti.jpg" alt="Patti LaBelle, photographed by Rodriquez Wright II" style="object-position:50% 25%;transform-origin:50% 25%" width="619" height="777" loading="lazy"><figcaption><b>Patti LaBelle</b><i>An evening with a legend</i></figcaption></figure><figure class="bp"><img src="ig/sharpton.jpg" alt="Rev. Al Sharpton, photographed by Rodriquez Wright II" style="object-position:37% 23%;transform-origin:37% 23%" width="775" height="777" loading="lazy"><figcaption><b>Rev. Al Sharpton</b><i>Musicians Hall of Fame</i></figcaption></figure><figure class="bp"><img src="ig/booker.jpg" alt="Sen. Cory Booker, photographed by Rodriquez Wright II" style="object-position:51% 26%;transform-origin:51% 26%" width="776" height="777" loading="lazy"><figcaption><b>Sen. Cory Booker</b><i>On the rope line</i></figcaption></figure><figure class="bp"><img src="ig/whitehouse.jpg" alt="The White House, photographed by Rodriquez Wright II" style="object-position:49% 17%;transform-origin:49% 17%" width="620" height="777" loading="lazy"><figcaption><b>The White House</b><i>Washington, D.C.</i></figcaption></figure></div><p class="pd">From Beyonc&eacute; on stage to the Met Gala carpet. When the moment matters, he is the one holding the camera.</p><div class="pg-fol"><span>07</span><span>In the Room</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="4"><div class="face ff"><div class="pg night"><p class="pk red">The screening room</p><h2 class="ph">The <em>Studio.</em></h2><p class="pd">He doesn&rsquo;t just run the campaign. He films it. Hover a film to see it move.</p><div class="pgrid g1"><button class="bf" data-yt="-SaLiefOkeg" aria-label="Play Rep. Jasmine Crockett for Nick Pittman"><img src="work/crockett.jpg" style="object-position:50% 50%;transform-origin:50% 50%" width="768" height="432" alt="" loading="lazy"><video style="object-position:50% 50%;transform-origin:50% 50%" muted loop playsinline preload="none" data-src="work/crockett.mp4" aria-hidden="true"></video><span class="bf-cap"><i>Endorsement</i><b>Rep. Jasmine Crockett for Nick Pittman</b></span></button><button class="bf" data-yt="F9tvytpw5NQ" aria-label="Play Psiryn &amp; Kandi Burruss at Soul Nashville"><img src="work/soul.jpg" style="object-position:62% 40%;transform-origin:62% 40%" width="768" height="432" alt="" loading="lazy"><video style="object-position:62% 40%;transform-origin:62% 40%" muted loop playsinline preload="none" data-src="work/soul.mp4" aria-hidden="true"></video><span class="bf-cap"><i>Live event</i><b>Psiryn &amp; Kandi Burruss at Soul Nashville</b></span></button></div><div class="pg-fol"><span>08</span><span>The Studio</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg night"><div class="pgrid g2 tall"><button class="bf" data-yt="lY6nIvzoIkk" aria-label="Play Desmond Bane honored by TCU"><img src="work/bane.jpg" style="object-position:45% 45%;transform-origin:45% 45%" width="768" height="432" alt="" loading="lazy"><video style="object-position:45% 45%;transform-origin:45% 45%" muted loop playsinline preload="none" data-src="work/bane.mp4" aria-hidden="true"></video><span class="bf-cap"><i>Feature</i><b>Desmond Bane honored by TCU</b></span></button><button class="bf" data-yt="HUjsE4HyVJA" aria-label="Play DJ AOne 40th at Madison Square Garden"><img src="work/aone.jpg" style="object-position:92% 49%;transform-origin:92% 49%" width="768" height="432" alt="" loading="lazy"><video style="object-position:92% 49%;transform-origin:92% 49%" muted loop playsinline preload="none" data-src="work/aone.mp4" aria-hidden="true"></video><span class="bf-cap"><i>Event film</i><b>DJ AOne 40th at Madison Square Garden</b></span></button><button class="bf" data-yt="eOfr7Vq8b_M" aria-label="Play TSU Homecoming 2025 with Jeezy"><img src="work/tsu.jpg" style="object-position:18% 62%;transform-origin:18% 62%" width="768" height="432" alt="" loading="lazy"><video style="object-position:18% 62%;transform-origin:18% 62%" muted loop playsinline preload="none" data-src="work/tsu.mp4" aria-hidden="true"></video><span class="bf-cap"><i>Event film</i><b>TSU Homecoming 2025 with Jeezy</b></span></button><button class="bf" data-yt="vOdIz2j5N8I" aria-label="Play Music City Exotic Jetcars"><img src="work/jetcars.jpg" style="object-position:50% 50%;transform-origin:50% 50%" width="768" height="432" alt="" loading="lazy"><video style="object-position:50% 50%;transform-origin:50% 50%" muted loop playsinline preload="none" data-src="work/jetcars.mp4" aria-hidden="true"></video><span class="bf-cap"><i>Brand film</i><b>Music City Exotic Jetcars</b></span></button></div><a class="pbtn lt" href="https://www.youtube.com/@leooperations" target="_blank" rel="noopener">All films on YouTube &rarr;</a><div class="pg-fol"><span>09</span><span>The Studio</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="5"><div class="face ff"><div class="pg paper"><p class="pk">The archive</p><h2 class="ph"><span class="big">1,000+</span> events <em>photographed.</em></h2><div class="pgrid g3"><figure class=bp><img src="archive/a227.jpg" alt="Rep. Justin Jones" style="object-position:66% 22%;transform-origin:66% 22%" width="560" height="373" loading="lazy"></figure><figure class=bp><img src="archive/a17.jpg" alt="NFL Alumni Fatherhood Festival" style="object-position:49% 38%;transform-origin:49% 38%" width="560" height="373" loading="lazy"></figure><figure class=bp><img src="archive/a2.jpg" alt="The Links: Nashville Town Hall" width="560" height="373" loading="lazy"></figure><figure class=bp><img src="archive/a102.jpg" alt="TN Links Day at the Capitol" style="object-position:49% 30%;transform-origin:49% 30%" width="560" height="373" loading="lazy"></figure><figure class=bp><img src="archive/a342.jpg" alt="Zulfat Suara" style="object-position:47% 27%;transform-origin:47% 27%" width="560" height="373" loading="lazy"></figure><figure class=bp><img src="archive/a186.jpg" alt="Gold &amp; Blue Bash" style="object-position:53% 24%;transform-origin:53% 24%" width="560" height="373" loading="lazy"></figure></div><a class="pbtn" href="https://rodwrightphotography.pixieset.com/" target="_blank" rel="noopener">Browse the galleries &rarr;</a><div class="pg-fol"><span>10</span><span>The Archive</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg night"><p class="pk red">Dispatch from Washington</p><h2 class="ph sm">CBC Foundation <em>Phoenix Awards.</em></h2><div class="pgrid g2"><figure class=bp><img src="cbc/cbc05.jpg" alt="CBC Foundation Phoenix Awards, Washington, D.C." style="object-position:46% 24%;transform-origin:46% 24%" width="933" height="1400" loading="lazy"></figure><figure class=bp><img src="cbc/cbc02.jpg" alt="CBC Foundation Phoenix Awards, Washington, D.C." style="object-position:53% 36%;transform-origin:53% 36%" width="1400" height="933" loading="lazy"></figure><figure class=bp><img src="cbc/cbc03.jpg" alt="CBC Foundation Phoenix Awards, Washington, D.C." style="object-position:49% 31%;transform-origin:49% 31%" width="1400" height="933" loading="lazy"></figure><figure class=bp><img src="cbc/cbc04.jpg" alt="CBC Foundation Phoenix Awards, Washington, D.C." style="object-position:36% 22%;transform-origin:36% 22%" width="933" height="1400" loading="lazy"></figure></div><div class="pg-fol"><span>11</span><span>Dispatch</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="6"><div class="face ff"><div class="pg paper"><div class="pimg" style="height:52%"><img src="dcchamber/rodriquez-wright-ii-john-wall-dc-chamber-gala-2026.jpg" alt="Rodriquez Wright II with John Wall at the DC Chamber of Commerce 2026 Chamber&#x27;s Choice Awards and Gala in Washington, D.C." style="object-position:50% 30%;transform-origin:50% 30%" width="1400" height="934" loading="lazy"></div><p class="pk">Official media partner / Nov. 13, 2026</p><h2 class="ph sm">DC Chamber <em>Chamber&rsquo;s Choice Gala.</em></h2><p class="pt">Washington DC Magazine was the official media partner. Ahead of the night he interviewed honorees John Wall and Cora Masters Barry.</p><div class="pg-fol"><span>12</span><span>Dispatch</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg paper"><div class="pnp"><b>Washington DC Magazine</b><span>Politics / Culture / Sports / Community</span></div><p class="pk">The publisher</p><h2 class="ph sm">Covering Washington the way the people who live there <em>actually see it.</em></h2><p class="pt">Rodriquez Wright II is the publisher of Washington DC Magazine, an independent publication covering politics, culture, sports and community in the nation&rsquo;s capital.</p><a class="pbtn" href="https://www.washingtondcmagazine.com/author/rod/">Read his work &rarr;</a><div class="pg-fol"><span>13</span><span>The Publisher</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="7"><div class="face ff"><div class="pg night"><div class="pimg" style="height:48%"><img src="img/capitol.jpg" alt="Rod212 crouched in front of the U.S. Capitol in a pink vest" style="object-position:44% 39%;transform-origin:44% 39%" width="1200" height="1800" loading="lazy"></div><h2 class="pr">ROD<i>212</i></h2><ul class="ptracks"><li><b>Monday</b><span>1M views</span></li><li><b>For The Summer</b><span>815K streams</span></li><li><b>On The Water</b><span>81K views</span></li><li><b>Social Privilege</b><span>The Source, 2022</span></li><li><b>Really Not Okay</b><span>EarMilk, 2023</span></li></ul><div class="plinks"><a href="https://open.spotify.com/artist/1VtIRrcWyxHXd5Fe2iEaRg" rel="me">Spotify</a><a href="https://music.apple.com/us/artist/1066113726" rel="me">Apple Music</a><a href="https://www.youtube.com/@Rod212Official" rel="me">YouTube</a><a href="https://soundcloud.com/rod212" rel="me">SoundCloud</a></div><div class="pg-fol"><span>14</span><span>The Artist</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg night"><p class="pk red">Rod212 / &ldquo;Monday&rdquo;</p><button class="bf wide" data-yt="jHpVxPPFTg8" aria-label="Watch Monday"><img src="media/monday.jpg" alt="" loading="lazy"><video style="object-position:39% 32%" muted loop playsinline preload="none" data-src="media/monday.mp4" aria-hidden="true"></video><span class="bf-cap"><i>Official video</i><b>Monday</b></span></button><p class="pmil">1,000,000</p><p class="pd">views on one music video. And counting.</p><div class="pg-fol"><span>15</span><span>The Artist</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="8"><div class="face ff"><div class="pg night"><p class="pk red">Now showing</p><h2 class="ph sm">Music <em>videos.</em></h2><div class="pgrid g2"><button class="bf" data-yt="x1MW1HcqGKc" aria-label="Watch On The Water"><img src="media/on-the-water.jpg" width="960" height="540" alt="" loading="lazy"><video style="" muted loop playsinline preload="none" data-src="media/on-the-water.mp4" aria-hidden="true"></video><span class="bf-cap"><i>81K views</i><b>On The Water</b></span></button><button class="bf" data-yt="0FpjibRucxU" aria-label="Watch That&#x27;s Crazy"><img src="media/thats-crazy.jpg" width="960" height="540" alt="" loading="lazy"><video style="" muted loop playsinline preload="none" data-src="media/thats-crazy.mp4" aria-hidden="true"></video><span class="bf-cap"><i>42K views</i><b>That&#x27;s Crazy</b></span></button><button class="bf" data-yt="C18rzEo1T8A" aria-label="Watch Expensive Love"><img src="media/expensive-love.jpg" width="960" height="540" alt="" loading="lazy"><video style="" muted loop playsinline preload="none" data-src="media/expensive-love.mp4" aria-hidden="true"></video><span class="bf-cap"><i>32K views</i><b>Expensive Love</b></span></button><button class="bf" data-yt="ugNhFyG2SlQ" aria-label="Watch Be Scrolling"><img src="media/be-scrolling.jpg" style="object-position:50% 25%;transform-origin:50% 25%" width="960" height="540" alt="" loading="lazy"><video style="object-position:50% 25%;transform-origin:50% 25%" muted loop playsinline preload="none" data-src="media/be-scrolling.mp4" aria-hidden="true"></video><span class="bf-cap"><i>22K views</i><b>Be Scrolling</b></span></button></div><div class="pg-fol"><span>16</span><span>The Artist</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg night"><p class="pk red">On TikTok</p><h2 class="ph sm">Their <em>soundtrack.</em></h2><div class="pstats"><div><b>250+</b><span>Creators</span></div><div><b>280+</b><span>Videos</span></div><div><b>5.5M+</b><span>Views</span></div></div><div class="pgrid g3 toks"><a class="btok" href="https://www.tiktok.com/@idkbritney_/video/7134432224459427115" target="_blank" rel="noopener"><img src="media/tiktok/7134432224459427115.jpg" alt="TikTok video by @idkbritney_ using Rod212&#x27;s &quot;For the Summer&quot;" width="400" height="711" loading="lazy"><span>@idkbritney_<i>2.5M views</i></span></a><a class="btok" href="https://www.tiktok.com/@orland.94/video/7134365712986082606" target="_blank" rel="noopener"><img src="media/tiktok/7134365712986082606.jpg" alt="TikTok video by @orland.94 using Rod212&#x27;s &quot;For the Summer&quot;" width="400" height="711" loading="lazy"><span>@orland.94<i>484K views</i></span></a><a class="btok" href="https://www.tiktok.com/@fnleak/video/7450520125406498053" target="_blank" rel="noopener"><img src="media/tiktok/7450520125406498053.jpg" alt="TikTok video by @fnleak using Rod212&#x27;s &quot;Unseen Dreams&quot;" width="400" height="711" loading="lazy"><span>@fnleak<i>351K views</i></span></a></div><div class="pg-fol"><span>17</span><span>The Artist</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="9"><div class="face ff"><div class="pg paper"><p class="pk">Clippings</p><h2 class="ph">In the <em>press.</em></h2><ul class="ppress"><li><a href="https://www.thevoicenashville.com/nashville/the-strategist-nashville-voters-never-see/" target="_blank" rel="noopener"><i>The Nashville Voice</i><b>The strategist Nashville voters never see</b></a></li><li><a href="https://thesource.com/2022/10/21/rod212-continues-his-2022-dominance-with-pro-humanity-single-social-privilege/" target="_blank" rel="noopener"><i>The Source</i><b>Rod212 continues his 2022 dominance with &quot;Social Privilege&quot;</b></a></li><li><a href="https://earmilk.com/2023/01/28/rod212-offers-up-an-anthem-for-love-and-heartbreak-on-really-not-okay/" target="_blank" rel="noopener"><i>EarMilk</i><b>An anthem for love and heartbreak on &quot;Really Not Okay&quot;</b></a></li><li><a href="https://www.mysticsons.com/article/getting-know-rod212" target="_blank" rel="noopener"><i>Mystic Sons</i><b>Getting to Know... Rod212</b></a></li><li><a href="https://www.wordplaymagazine.com/blog-1/2023/1/31/rod212-ft-sal-ly-rico-maz-really-not-okay-single" target="_blank" rel="noopener"><i>Wordplay</i><b>&quot;Really Not Okay&quot; single feature</b></a></li><li><a href="https://raptology.com/2024/04/08/rod212-teams-up-with-evan-joseph-she-right-there/" target="_blank" rel="noopener"><i>Raptology</i><b>Rod212 teams up with Evan Joseph on &quot;She Right There&quot;</b></a></li></ul><div class="pg-fol"><span>18</span><span>Press</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg paper"><p class="pk red">Now booking 2027</p><h2 class="ph sm">This site is the <em>pitch.</em></h2><ul class="psvc"><li><a href="#letters" data-u="rod" data-d="leooperations.com" data-s="Website%20project"><i>01</i><b>Cinematic websites</b></a></li><li><a href="#letters" data-u="rod" data-d="leooperations.com" data-s="Campaign%20video"><i>02</i><b>Campaign films and ads</b></a></li><li><a href="#letters" data-u="rod" data-d="leooperations.com" data-s="Event%20coverage"><i>03</i><b>Event films and photography</b></a></li><li><a href="#letters" data-u="rod" data-d="leooperations.com" data-s="Campaign%20strategy"><i>04</i><b>Campaign strategy and field</b></a></li><li><a href="#letters" data-u="rod" data-d="leooperations.com" data-s="Creator%20content"><i>05</i><b>Brand and creator content</b></a></li></ul><a class="pbtn solid" href="#letters" data-u="rod" data-d="leooperations.com" data-s="New%20project%20with%20Rodriquez%20Wright%20II">Start your project &rarr;</a><div class="pg-fol"><span>19</span><span>Now Booking</span><span>Issue No. II</span></div></div></div></div><div class="leaf" data-i="10"><div class="face ff"><div class="pg paper"><div class="pimg" style="height:44%"><img src="img/portrait.jpg" alt="Rodriquez Wright II outdoors in a black suit, arms crossed" style="object-position:45% 25%;transform-origin:45% 25%" width="1066" height="1600" loading="lazy"></div><p class="pk">Letters</p><h2 class="ph sm">Let&rsquo;s build something <em>that wins.</em></h2><a class="pmail" href="#letters" data-u="rod" data-d="leooperations.com"><i>Campaigns and consulting</i><b>Leo Operations</b></a><a class="pmail" href="#letters" data-u="editor" data-d="washingtondcmagazine.com"><i>Press and interviews</i><b>Washington DC Magazine</b></a><div class="plinks dk"><a href="https://www.linkedin.com/in/rodriquez-wright-ii-62523049/" rel="me">LinkedIn</a><a href="https://www.instagram.com/rod212/" rel="me">Instagram</a><a href="https://www.facebook.com/rodriquez.wright" rel="me">Facebook</a><a href="https://www.youtube.com/@Rod212Official" rel="me">YouTube</a></div><div class="pg-fol"><span>20</span><span>Letters</span><span>Issue No. II</span></div></div></div><div class="face fb"><div class="pg night"><div class="backc"><p class="pk">Issue No. II / Winter 2026</p><p class="bm">Wright<i>II</i></p><p class="pd">Campaign strategist. Magazine publisher. Recording artist. Nashville and Washington.</p><div class="bc2"><svg viewBox="0 0 93 40"><rect x="0" y="0" width="2" height="40"/><rect x="4" y="0" width="1" height="40"/><rect x="7" y="0" width="3" height="40"/><rect x="12" y="0" width="1" height="40"/><rect x="15" y="0" width="2" height="40"/><rect x="19" y="0" width="1" height="40"/><rect x="22" y="0" width="1" height="40"/><rect x="25" y="0" width="3" height="40"/><rect x="30" y="0" width="2" height="40"/><rect x="34" y="0" width="1" height="40"/><rect x="37" y="0" width="2" height="40"/><rect x="41" y="0" width="3" height="40"/><rect x="46" y="0" width="1" height="40"/><rect x="49" y="0" width="2" height="40"/><rect x="53" y="0" width="1" height="40"/><rect x="56" y="0" width="3" height="40"/><rect x="61" y="0" width="1" height="40"/><rect x="64" y="0" width="2" height="40"/><rect x="68" y="0" width="1" height="40"/><rect x="71" y="0" width="2" height="40"/><rect x="75" y="0" width="3" height="40"/><rect x="80" y="0" width="1" height="40"/><rect x="83" y="0" width="2" height="40"/><rect x="87" y="0" width="1" height="40"/><rect x="90" y="0" width="3" height="40"/></svg><span>RW 0212 II</span></div></div></div></div></div></div></div>
+  <div class="desk-ctl" id="deskCtl"><button id="bkPrev" aria-label="Previous page">&larr;</button><span id="bkPg">Cover</span><button id="bkNext" aria-label="Next page">&rarr;</button></div>
+  <a class="desk-down" href="#ledger">Read the full issue &darr;</a>
 </section>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Issue reader"><button class="reader-x" id="readerX" aria-label="Close">&times;</button><div class="reader-track" id="readerTrack"></div></div>
 
 <section class="feature" id="ledger" aria-label="By the numbers">
   <div class="folio"><span class="k">p. 03</span><span class="k">The ledger</span><span class="k">Receipts, not adjectives</span></div>
@@ -694,20 +800,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 
   // cover drops onto the desk
   var tl=gsap.timeline({defaults:{ease:'expo.out'}});
-  tl.from(cover,{y:70,rotateX:14,rotateZ:-2.5,opacity:0,duration:1.6,onComplete:function(){cover.classList.add('shine')}})
+  tl.from('#stage',{opacity:0,duration:1.4,onComplete:function(){cover.classList.add('shine')}}).from('.desk-intro > *',{opacity:0,y:16,stagger:.1,duration:1},.4)
     .from('.mast .word',{yPercent:35,opacity:0,duration:1.3},.35)
     .from('.mast .first, .mast .ii, .cv-top',{opacity:0,y:-10,duration:.9},.6)
     .from('.cl-r li, .cl-l > *, .bc',{opacity:0,y:18,stagger:.07,duration:.9},.8)
-    .from('.toc li, .side .st, .toc h2, .side h2, .side .sig',{opacity:0,x:function(i,el){return el.closest('.toc')?-24:24},stagger:.05,duration:1},.7);
-
-  // cover tilts with the pointer (desktop)
-  if(window.matchMedia('(hover:hover) and (min-width:1181px)').matches){
-    var rx=gsap.quickTo(cover,'rotateX',{duration:.8,ease:'power3'}),ry=gsap.quickTo(cover,'rotateY',{duration:.8,ease:'power3'});
-    window.addEventListener('mousemove',function(e){if(window.scrollY>innerHeight)return;ry((e.clientX/innerWidth-.5)*7);rx(-(e.clientY/innerHeight-.5)*5)},{passive:true});
-  }
-  // cover lifts away as you scroll
-  gsap.to('.cover-wrap',{yPercent:-8,scale:.96,ease:'none',scrollTrigger:{trigger:'.spread',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.cover-media',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.spread',start:'top top',end:'bottom top',scrub:true}});
+;
 
   // headlines rise in
   gsap.utils.toArray('.hed').forEach(function(h){gsap.from(h,{yPercent:18,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
@@ -729,6 +826,48 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   gsap.utils.toArray('.gcol').forEach(function(c){gsap.fromTo(c,{yPercent:-c.dataset.speed},{yPercent:+c.dataset.speed,ease:'none',scrollTrigger:{trigger:'.inframe-box',start:'top bottom',end:'bottom top',scrub:true}})});
   // image reveals
   gsap.utils.toArray('.strat figure img, .artist-photo img, .letters img').forEach(function(im){gsap.from(im,{clipPath:'inset(100% 0 0 0)',duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:im,start:'top 85%'}})});
+})();
+</script>
+<script>
+(function(){
+  var book=document.getElementById('book');if(!book)return;
+  var leaves=[].slice.call(book.querySelectorAll('.leaf')),N=leaves.length,cur=0;
+  var pg=document.getElementById('bkPg'),prev=document.getElementById('bkPrev'),next=document.getElementById('bkNext');
+  var mobile=window.matchMedia('(max-width:760px)');
+  function z(){leaves.forEach(function(l,i){l.style.zIndex=i<cur?(i+1):(N-i+N)})}
+  function label(){pg.textContent=cur===0?'Cover':(cur===N?'Back cover':('Pages '+(2*cur-1)+' to '+(2*cur)));prev.disabled=cur===0;next.disabled=cur===N}
+  function go(n){n=Math.max(0,Math.min(N,n));if(n===cur)return;var dir=n>cur?1:-1;
+    while(cur!==n){var l=leaves[dir>0?cur:cur-1];l.style.zIndex=3*N;l.classList.toggle('flipped',dir>0);cur+=dir}
+    book.dataset.open=(cur>0&&cur<N)?'1':'0';document.getElementById('desk').classList.toggle('reading',cur>0);book.dataset.end=cur===N?'1':'0';label();setTimeout(z,520);
+    book.querySelectorAll('video').forEach(function(v){v.pause()});}
+  z();label();
+  window.__book={go:go};
+  leaves.forEach(function(l,i){l.addEventListener('click',function(ev){
+    if(ev.target.closest('a,button,[data-yt]'))return;
+    if(mobile.matches){openReader(i===0?0:2*i-1);return}
+    if(l.classList.contains('flipped'))go(i);else go(i+1)})});
+  prev.addEventListener('click',function(){go(cur-1)});next.addEventListener('click',function(){go(cur+1)});
+  document.addEventListener('keydown',function(e){var r=book.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+  book.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(ev){ev.stopPropagation();go(+b.dataset.go)})});
+  // hover-to-play films inside the book
+  var hover=window.matchMedia('(hover:hover)').matches;
+  book.querySelectorAll('.bf').forEach(function(t){var v=t.querySelector('video');if(!v||!hover)return;
+    t.addEventListener('mouseenter',function(){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});t.classList.add('playing')});
+    t.addEventListener('mouseleave',function(){v.pause();t.classList.remove('playing')})});
+  // desk parallax with the pointer
+  var bg=document.querySelector('.desk-bg'),st=document.getElementById('stage');
+  if(hover&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    window.addEventListener('mousemove',function(e){if(scrollY>innerHeight)return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+      bg.style.transform='scale(1.04) translate('+(-x*14)+'px,'+(-y*10)+'px)';st.style.transform='translate('+(x*8)+'px,'+(y*6)+'px)'},{passive:true});}
+  // mobile reader: pages as swipeable cards
+  var rd=document.getElementById('reader'),tr=document.getElementById('readerTrack'),built=false;
+  function openReader(idx){if(!built){book.querySelectorAll('.face').forEach(function(f){var d=document.createElement('div');d.className='rp';d.innerHTML=f.innerHTML;tr.appendChild(d)});built=true;
+      tr.querySelectorAll('.hero-vid').forEach(function(v){v.remove()});tr.querySelectorAll('.mast *,.mast,.cv-top,.cl-r li,.cl-l > *,.bc').forEach(function(x){x.style.opacity='';x.style.transform='';x.style.visibility=''});}
+    rd.classList.add('open');document.body.style.overflow='hidden';var c=tr.children[idx];if(c)tr.scrollLeft=c.offsetLeft-16;}
+  document.getElementById('readerX').addEventListener('click',function(){rd.classList.remove('open');document.body.style.overflow=''});
+  // header style over the desk
+  var rh=document.getElementById('rh');function hd(){rh.classList.toggle('ondesk',scrollY<innerHeight-70)}hd();window.addEventListener('scroll',hd,{passive:true});
 })();
 </script>
 </body>
