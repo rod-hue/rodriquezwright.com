@@ -81,7 +81,8 @@ nav ul a:hover{opacity:1}
 /* HERO */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
 .hero-img{position:absolute;top:0;right:0;width:min(58vw,880px);height:100%;overflow:hidden}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.82) contrast(1.05);transform:scale(1.18)}
+.hero-img img,.hero-img video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.82) contrast(1.05);transform:scale(1.18)}
+.hero-img video{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}.hero-img video.on{opacity:1}
 .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.35) 35%,rgba(10,10,11,0) 60%),linear-gradient(0deg,var(--bg) 0%,rgba(10,10,11,0) 30%)}
 .hero-top{position:absolute;top:96px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:var(--dim)}
 .hero-name{position:absolute;left:var(--pad);bottom:clamp(90px,14vh,150px);z-index:2;line-height:.84}
@@ -256,9 +257,9 @@ footer{padding:30px var(--pad) 70px;border-top:1px solid var(--line);display:fle
 .deep{position:static;mix-blend-mode:normal;z-index:auto;justify-content:flex-start;align-items:center;color:inherit;display:flex;flex-wrap:wrap;gap:12px 28px;padding:28px var(--pad) 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.deep a{color:var(--dim);text-decoration:none}.deep a:hover{color:var(--gold2)}
 .footer-big{padding:0 var(--pad);font-weight:900;font-size:clamp(60px,15.5vw,290px);letter-spacing:-.06em;line-height:.8;color:var(--bg2);-webkit-text-stroke:1px rgba(243,239,230,.08);white-space:nowrap;overflow:hidden;margin-top:60px}
 
-.nogsap .hero-name .l span{transform:none}.nogsap .hero-img img{transform:none}.nogsap .strat-img,.nogsap .contact-img{clip-path:none}.nogsap .strat-img img{transform:none}.nogsap .manifesto .w{opacity:1}
+.nogsap .hero-name .l span{transform:none}.nogsap .hero-img img,.nogsap .hero-img video{transform:none}.nogsap .strat-img,.nogsap .contact-img{clip-path:none}.nogsap .strat-img img{transform:none}.nogsap .manifesto .w{opacity:1}
 @media (prefers-reduced-motion: reduce){
-  .hero-name .l span{transform:none}.hero-img img{transform:none}
+  .hero-name .l span{transform:none}.hero-img img{transform:none}.hero-img video{display:none}
   .strat-img,.contact-img{clip-path:none}.strat-img img{transform:none}
   .manifesto .w{opacity:1}.marquee .track,body::after{animation:none}
 }
@@ -535,7 +536,7 @@ footer{padding:30px var(--pad) 70px;border-top:1px solid var(--line);display:fle
 
 <!-- HERO -->
 <header class="hero" id="hero">
-  <div class="hero-img"><img width="1466" height="2200" style="object-position:52% 24%;transform-origin:52% 24%" src="img/hero.jpg" alt="Rodriquez Wright II seated in a dark gallery, wearing a black suit"></div>
+  <div class="hero-img"><img width="1466" height="2200" style="object-position:52% 24%;transform-origin:52% 24%" src="img/hero.jpg" alt="Rodriquez Wright II seated in a dark gallery, wearing a black suit"><video class="hero-vid" style="object-position:52% 24%;transform-origin:52% 24%" muted loop playsinline preload="none" poster="img/hero.jpg" data-hero="img/hero-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
   <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text><textPath href="#circ">Campaigns &#8226; Media &#8226; Music &#8226; </textPath></text></svg><div class="core">II</div></div>
   <div class="hero-top mono"><span>Nashville, Tennessee</span><span>Est. 1990</span></div>
   <h1 class="hero-name">
@@ -981,6 +982,10 @@ footer{padding:30px var(--pad) 70px;border-top:1px solid var(--line);display:fle
 
   if(reduce){ document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=el.dataset.count}); setupTracker(true); typeAll(true); var L0=document.getElementById('loader');if(L0)L0.remove(); document.getElementById('milNum').textContent='1,000,000'; document.querySelectorAll('video[data-src]').forEach(function(v){v.src=v.dataset.src}); gsap.set('.mil-frame',{clipPath:'none'}); return; }
 
+  // HERO motion loop (Higgsfield/Seedance, loops on the original portrait)
+  (function(){var v=document.querySelector('.hero-vid');if(!v)return;var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+    v.src=v.dataset.hero;v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){});})();
+
   // HERO intro
   var ld={v:0}, ldC=document.getElementById('ldCount');
   if(window.__lenis)window.__lenis.stop();
@@ -990,12 +995,12 @@ footer{padding:30px var(--pad) 70px;border-top:1px solid var(--line);display:fle
     .to('#ldBar',{scaleX:1,duration:1.5,ease:'power2.inOut'},0)
     .to('#loader',{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut'},1.65);
   var tl=gsap.timeline({defaults:{ease:'expo.out'},delay:1.9});
-  tl.to('.hero-img img',{scale:1,duration:2.2},0)
+  tl.to('.hero-img img, .hero-img video',{scale:1,duration:2.2},0)
     .to('.hero-name .l span',{y:0,duration:1.4,stagger:.12},.25)
     .from('.hero-top, .hero-foot',{opacity:0,y:16,duration:1},.8);
 
   // hero scroll out
-  gsap.to('.hero-img img',{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero-img img, .hero-img video',{yPercent:14,scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.hero-name .l:first-child span',{xPercent:-12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.hero-name .l2 span',{xPercent:10,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.hero-name, .hero-foot',{opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'40% top',end:'90% top',scrub:true}});
