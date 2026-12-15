@@ -95,18 +95,18 @@ a{color:inherit;text-decoration:none}
 .hero .scroll{position:absolute;z-index:5;right:3.2vw;bottom:4vh;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6b6478}
 
 /* MOMENTS */
-.moments{position:relative;background:var(--ink);height:100svh;overflow:hidden}
+.moments{position:relative;background:#fff;color:#16101f;height:100svh;overflow:hidden}
 .moments .title{position:absolute;top:9vh;left:0;right:0;text-align:center;font-size:clamp(56px,12.4vw,250px);color:var(--purple);white-space:nowrap;z-index:1;line-height:.82}
 .moments .title em{font-style:normal;color:var(--purple-2)}
 .moments .track{position:absolute;z-index:2;top:50%;left:0;display:flex;align-items:center;gap:5vw;padding:0 calc(50vw - 9vw);transform:translateY(-38%);will-change:transform}
 .mo{flex:0 0 auto;width:clamp(180px,19vw,300px);text-align:center;transition:none}
 .mo .tc{border-radius:14px}
-.mo h3{margin-top:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.mo p{margin-top:4px;font-size:12px;color:var(--mute)}
-.moments .tl{position:absolute;z-index:2;left:3.2vw;right:3.2vw;bottom:5vh;display:flex;align-items:flex-end;gap:14px;color:var(--mute);font-size:12px;letter-spacing:.2em}
-.moments .tl .ticks{flex:1;height:22px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 12px);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.moments .tl .bar2{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);width:0}
-.moments .tl b{font-family:var(--display);font-size:42px;color:#fff;letter-spacing:0;font-weight:400;line-height:.8}
+.mo h3{margin-top:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#16101f}
+.mo p{margin-top:4px;font-size:12px;color:#5a5266}
+.moments .tl{position:absolute;z-index:2;left:3.2vw;right:3.2vw;bottom:5vh;display:flex;align-items:flex-end;gap:14px;color:#5a5266;font-size:12px;letter-spacing:.2em}
+.moments .tl .ticks{flex:1;height:22px;background:repeating-linear-gradient(90deg,rgba(22,16,31,.28) 0 1px,transparent 1px 12px);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.moments .tl .bar2{position:absolute;left:0;bottom:0;height:2px;background:var(--purple);width:0}
+.moments .tl b{font-family:var(--display);font-size:42px;color:var(--purple);letter-spacing:0;font-weight:400;line-height:.8}
 .moments .sub{position:absolute;z-index:2;left:3.2vw;top:9vh;max-width:30ch;font-size:13px;line-height:1.6;color:#bdb6c9;display:none}
 
 /* QUOTE */
@@ -440,7 +440,7 @@ const track=document.querySelector('.moments .track'),cards=[...track.children],
 const dist=()=>track.scrollWidth-innerWidth;
 gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.moments',start:'top top',end:()=>'+='+dist()*1.1,scrub:1,pin:true,invalidateOnRefresh:true,
  onUpdate(){const c=innerWidth/2;let bi=0,bd=1e9;cards.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;bi=i}
-  const k=Math.max(0,1-d/(innerWidth*.45));el.style.transform=`scale(${.78+.32*k}) translateY(${(1-k)*30}px)`;el.style.opacity=.45+.55*k});
+  const k=Math.max(0,1-d/(innerWidth*.45));el.style.transform=`scale(${.78+.32*k}) translateY(${(1-k)*30}px)`;el.style.opacity=.82+.18*k});
   cur.textContent=String(bi+1).padStart(2,'0');document.querySelector('.moments .bar2').style.width=(this.progress*100)+'%'}}});
 gsap.from('.moments .title',{yPercent:40,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.moments',start:'top 70%'}});
 
@@ -450,7 +450,7 @@ const wipe=document.querySelector('.hero .wipe');
 const inWipe=(x,y)=>{const r=wipe.getBoundingClientRect();if(y<r.top||y>r.bottom)return false;const m=getComputedStyle(wipe).clipPath.match(/polygon\((.*)\)/);if(!m)return false;
  const v=(t,L)=>t.endsWith('%')?parseFloat(t)/100*L:parseFloat(t);const P=m[1].split(',').map(q=>{const [a,b]=q.trim().split(/\s+/);return [r.left+v(a,r.width),r.top+v(b,r.height)]});
  let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins};
-const tone=()=>{if(wipe&&inWipe(26,38))return false;for(const e of document.elementsFromPoint(26,38)){if(e.closest('.bar,#menu'))continue;const sec=e.closest('section');return !!(sec&&sec.matches('.hero,.build,.r212'))}return false};
+const tone=()=>{if(wipe&&inWipe(26,38))return false;for(const e of document.elementsFromPoint(26,38)){if(e.closest('.bar,#menu'))continue;const sec=e.closest('section');return !!(sec&&sec.matches('.hero,.moments,.build,.r212'))}return false};
 const setTone=()=>bar.classList.toggle('lt',tone());
 gsap.ticker.add(()=>{if(++tk%6===0)setTone()});addEventListener('scroll',setTone,{passive:true});setTone();
 
