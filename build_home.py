@@ -5,7 +5,9 @@ Content (photos, films, captions, links) is read from _src/home_v1.html so
 nothing real is lost; this script only changes the design around it.
 Run:  python3 build_home.py
 """
-import re, html
+import re, html, sys
+if '--legacy' not in sys.argv:
+    sys.exit("index.html is now the v3 motion design (source: _src/home_v3.html; old magazine kept at _src/index_magazine_v2.html). Run with --legacy only to rebuild the old magazine design.")
 from bs4 import BeautifulSoup
 
 SRC = '_src/home_v1.html'
