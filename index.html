@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="preload" as="video" href="img/hero-loop.mp4" type="video/mp4">
+<link rel="preload" as="image" href="img/hero-cut.webp"><link rel="preload" as="image" href="img/hero-bg.webp">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://rodriquezwright.com/#profilepage", "url": "https://rodriquezwright.com/", "name": "Rodriquez Wright II", "mainEntity": {"@id": "https://rodriquezwright.com/#person"}}, {"@type": "Person", "@id": "https://rodriquezwright.com/#person", "name": "Rodriquez Wright II", "givenName": "Rodriquez", "familyName": "Wright", "honorificSuffix": "II", "alternateName": ["Rod Wright", "Rod212", "Rodriquez Wright", "Rodriguez Wright", "Rodriguez Wright II", "Rod Wright II"], "url": "https://rodriquezwright.com/", "image": ["https://rodriquezwright.com/img/rodriquez-wright-ii-portrait.jpg", "https://rodriquezwright.com/img/rodriquez-wright-ii.jpg"], "description": "American political strategist, photographer, filmmaker, publisher and recording artist. Founder of Leo Operations and publisher of Washington DC Magazine.", "jobTitle": ["Founder and Principal Strategist", "Publisher", "Photographer", "Filmmaker"], "worksFor": [{"@type": "Organization", "name": "Leo Operations", "url": "https://leooperations.com/"}, {"@type": "NewsMediaOrganization", "name": "Washington DC Magazine", "url": "https://www.washingtondcmagazine.com/"}], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Tennessee State University", "sameAs": "https://en.wikipedia.org/wiki/Tennessee_State_University"}, "hasCredential": [{"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Master of Public Administration", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Tennessee State University"}}, {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Bachelor of Arts in English", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Tennessee State University"}}], "homeLocation": {"@type": "Place", "name": "Nashville, Tennessee"}, "knowsAbout": ["Political campaigns", "Campaign management", "Field organizing", "Voter mobilization", "Strategic communications", "Political video production", "Videography", "Filmmaking", "Event photography", "Portrait photography", "Wedding photography", "Graphic design", "Website design", "Social media management", "Digital marketing", "Journalism", "Magazine publishing", "Hip hop music", "Music production"], "sameAs": ["https://www.linkedin.com/in/rodriquez-wright-ii-62523049/", "https://muckrack.com/rodriquez-wright-ii", "https://leooperations.com/team/rodriquez-wright-ii/", "https://www.washingtondcmagazine.com/author/rod/", "https://www.instagram.com/rod212/", "https://www.facebook.com/rodriquez.wright", "https://www.youtube.com/@Rod212Official", "https://open.spotify.com/artist/1VtIRrcWyxHXd5Fe2iEaRg", "https://music.apple.com/us/artist/1066113726", "https://soundcloud.com/rod212", "https://about.me/rodriquezwrightii", "https://musicbrainz.org/artist/97c666a3-d5a9-4b33-b8d0-c6ee26b16345", "https://www.discogs.com/artist/10982258-Rod212", "https://genius.com/artists/Rod212", "https://www.bandsintown.com/a/15671105", "https://www.wikidata.org/wiki/Q141780060"], "hasOccupation": [{"@type": "Occupation", "name": "Political consultant"}, {"@type": "Occupation", "name": "Photographer"}, {"@type": "Occupation", "name": "Videographer"}, {"@type": "Occupation", "name": "Editor-in-chief"}, {"@type": "Occupation", "name": "Recording artist"}]}]}</script>
 
@@ -63,19 +63,31 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:60}
 
-/* hero */
-.hero{position:relative;height:100svh;overflow:hidden}
-.hero .frame{position:absolute;inset:0;clip-path:inset(30% 34% 30% 34%);will-change:clip-path}
-.hero video{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.hero .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,.2) 0%,rgba(9,9,11,0) 40%,rgba(9,9,11,.85) 100%)}
-.hero .name{position:absolute;left:4vw;right:4vw;bottom:8vh;z-index:2}
-.hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.84;font-size:clamp(56px,13.4vw,236px);letter-spacing:-.01em}
-.hero h1 .line{display:block;overflow:hidden}
+/* hero: layered depth portrait */
+.hero{position:relative;height:100svh;overflow:hidden;background:#060607;perspective:1400px}
+.hero .bg{position:absolute;inset:-6%;background:url(img/hero-bg.webp) 50% 30%/cover;filter:grayscale(.35) brightness(.5);transform:scale(1.18);opacity:0;will-change:transform}
+.hero .vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 66% 40%,rgba(6,6,7,0) 0%,rgba(6,6,7,.55) 55%,#060607 100%),linear-gradient(180deg,rgba(6,6,7,.5) 0%,rgba(6,6,7,0) 25%,rgba(6,6,7,0) 60%,#09090b 100%);z-index:1}
+.hero .halo{position:absolute;z-index:2;left:var(--hx,70%);top:42%;width:min(80vh,60vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.hero .halo .glow{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(216,178,90,.34) 0%,rgba(216,178,90,.12) 38%,rgba(216,178,90,0) 68%);opacity:0}
+.hero .halo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .halo circle{fill:none;stroke:var(--gold)}
+.hero .dust{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.hero .me{position:absolute;z-index:4;right:3vw;bottom:0;height:92svh;aspect-ratio:1466/1750;will-change:transform;clip-path:inset(100% 0 0 0)}
+.hero .me img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+.hero .me .shine,.hero .me .rim{position:absolute;inset:0;-webkit-mask:url(img/hero-cut.webp) 50% 100%/contain no-repeat;mask:url(img/hero-cut.webp) 50% 100%/contain no-repeat;pointer-events:none}
+.hero .me .shine{background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.6) 50%,transparent 65%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:overlay}
+.hero .me .rim{background:radial-gradient(55% 45% at var(--lx,70%) var(--ly,30%),rgba(216,178,90,.3),transparent 70%);mix-blend-mode:screen}
+.hero .name{position:absolute;left:4vw;bottom:8vh;z-index:5;max-width:62vw}
+.hero .kick{display:flex;align-items:center;gap:14px;font-size:clamp(11px,.9vw,13px);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.hero .kick::before{content:"";width:48px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.84;font-size:clamp(56px,10.6vw,196px);letter-spacing:-.01em;text-shadow:0 10px 60px rgba(0,0,0,.5)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.02em}
 .hero h1 .ch{display:inline-block;transform:translateY(105%)}
-.hero .roles{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;font-size:clamp(12px,1vw,15px);letter-spacing:.16em;text-transform:uppercase}
-.hero .rot{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:clamp(22px,2.4vw,36px);color:var(--gold);height:1.25em;overflow:hidden;position:relative;min-width:12ch;text-align:right}
-.hero .rot span{position:absolute;right:0;top:0;white-space:nowrap}
-.scrollcue{position:absolute;right:4vw;top:46%;writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);z-index:2}
+.hero h1 .line+.line .ch:nth-last-child(-n+2){color:var(--gold)}
+.hero .loc{margin-top:22px;font-size:clamp(12px,1vw,15px);letter-spacing:.16em;text-transform:uppercase;color:rgba(242,239,233,.7)}
+.scrollcue{position:absolute;right:4vw;bottom:5vh;z-index:5;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
+.scrollcue i{display:block;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* marquee */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;white-space:nowrap}
@@ -185,8 +197,11 @@ footer a:hover{color:var(--gold)}
 
 @media (max-width:760px){
   .nav ul{display:none}
-  .hero .roles{flex-direction:column;align-items:flex-start;gap:10px}
-  .hero .rot{text-align:left}.hero .rot span{left:0;right:auto}
+  .hero .me{right:auto;left:50%;margin-left:calc(-39svh*1466/1750);height:78svh;bottom:14svh}
+  .hero .halo{--hx:50%;top:36%;width:96vw}
+  .hero .name{max-width:none;right:4vw;bottom:5vh}
+  .hero .kick{margin-bottom:14px;font-size:10px;letter-spacing:.22em}
+  .scrollcue{display:none}
   .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .num{border-bottom:1px solid var(--line)}
   .num:nth-child(2n){border-right:0}
@@ -203,7 +218,7 @@ footer a:hover{color:var(--gold)}
   .cursor,.peek{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero .frame{clip-path:none}.hero h1 .ch{transform:none}.loader{display:none}.statement p .w{opacity:1}
+  .hero .me{clip-path:none}.hero .bg{opacity:1}.hero h1 .ch{transform:none}.loader{display:none}.statement p .w{opacity:1}
 }
 </style>
 </head>
@@ -217,13 +232,18 @@ footer a:hover{color:var(--gold)}
 <ul><li><a href="#room">In the room</a></li><li><a href="#films">Films</a></li><li><a href="#publisher">Publisher</a></li><li><a href="#artist">Rod212</a></li><li><a href="/press/">Press</a></li><li><a href="#contact">Work with me</a></li></ul></nav>
 
 <header class="hero" id="top">
-  <div class="frame"><video src="img/hero-loop.mp4" poster="img/hero.jpg" autoplay muted loop playsinline></video></div>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"><div class="glow"></div>
+    <svg viewBox="0 0 200 200"><circle class="r1" cx="100" cy="100" r="92" stroke-width=".35" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="r2" cx="100" cy="100" r="80" stroke-width=".9" pathLength="100" stroke-dasharray=".25 1.75" opacity=".55"/><circle class="r3" cx="100" cy="100" r="99" stroke-width=".25" pathLength="1" stroke-dasharray=".18 .82" opacity=".8"/></svg></div>
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <div class="me"><img src="img/hero-cut.webp" alt="Rodriquez Wright II seated in a gallery in a black tuxedo" width="1466" height="1750" fetchpriority="high"><div class="rim"></div><div class="shine"></div></div>
   <div class="name">
+    <div class="kick">Strategist &middot; Publisher &middot; Artist</div>
     <h1><span class="line">Rodriquez</span><span class="line">Wright II</span></h1>
-    <div class="roles"><span>Nashville &nbsp;/&nbsp; Washington, D.C.</span>
-      <span class="rot"><span>Campaign strategist</span><span>Magazine publisher</span><span>Filmmaker</span><span>Recording artist</span></span></div>
+    <div class="loc">Nashville &nbsp;/&nbsp; Washington, D.C.</div>
   </div>
-  <div class="scrollcue">Scroll to enter</div>
+  <div class="scrollcue"><i></i>Scroll</div>
 </header>
 
 <section class="marquee" aria-label="Names photographed"><div class="track">
@@ -325,23 +345,44 @@ sp.innerHTML=sp.innerHTML.replace(/(<em>.*?<\/em>)|([^\s<]+)/g,m=>`<span class="
 
 // intro
 const cnt={v:0},cEl=document.querySelector('.loader .count');
-if(reduce){document.querySelector('.loader').remove()}else{
+function heroIn(){return gsap.timeline()
+ .to('.hero .bg',{opacity:1,scale:1.06,duration:2.2,ease:'expo.out'})
+ .to('.hero .halo .glow',{opacity:1,duration:1.6},'<.2')
+ .to('.hero .halo .r1',{strokeDashoffset:0,duration:2,ease:'expo.inOut'},'<')
+ .to('.hero .me',{clipPath:'inset(0% 0 0 0)',duration:1.5,ease:'expo.inOut'},'<.15')
+ .from('.hero .me img',{yPercent:8,scale:1.08,duration:1.8,ease:'expo.out'},'<')
+ .to('.hero .me .shine',{backgroundPosition:'-20% 0',duration:1.8,ease:'power2.inOut'},'-=.6')
+ .to('.hero h1 .ch',{y:0,duration:1.1,ease:'expo.out',stagger:.035},'<-.9')
+ .from('.hero .kick,.hero .loc,.scrollcue',{opacity:0,y:20,duration:.8,stagger:.1},'-=.7')}
+if(reduce){document.querySelector('.loader').remove();heroIn().progress(1)}else{
  gsap.timeline()
  .to(cnt,{v:100,duration:1.3,ease:'power2.inOut',onUpdate:()=>cEl.textContent=Math.round(cnt.v)})
  .to('.loader',{yPercent:-100,duration:1,ease:'expo.inOut'})
- .to('.hero .frame',{clipPath:'inset(0% 0% 0% 0%)',duration:1.6,ease:'expo.inOut'},'-=.7')
- .to('.hero h1 .ch',{y:0,duration:1.1,ease:'expo.out',stagger:.035},'-=1.0')
- .from('.hero .roles,.scrollcue',{opacity:0,y:20,duration:.8},'-=.6');
+ .add(heroIn(),'-=.75');
 }
 
-// rotating roles
-const rots=[...document.querySelectorAll('.rot span')];let ri=0;
-gsap.set(rots,{yPercent:110});gsap.set(rots[0],{yPercent:0});
-setInterval(()=>{const a=rots[ri];ri=(ri+1)%rots.length;const b=rots[ri];
- gsap.to(a,{yPercent:-110,duration:.7,ease:'expo.inOut'});gsap.fromTo(b,{yPercent:110},{yPercent:0,duration:.7,ease:'expo.inOut'})},2200);
+// hero depth: mouse tilt, halo spin, dust
+(()=>{const me=document.querySelector('.hero .me'),bg=document.querySelector('.hero .bg'),halo=document.querySelector('.hero .halo'),hero=document.querySelector('.hero');
+ if(!reduce){gsap.to('.hero .halo .r2',{rotation:360,svgOrigin:'100 100',duration:90,repeat:-1,ease:'none'});gsap.to('.hero .halo .r3',{rotation:-360,svgOrigin:'100 100',duration:60,repeat:-1,ease:'none'});
+  gsap.to('.hero .halo .glow',{scale:1.08,duration:3.5,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+ if(matchMedia('(pointer:fine)').matches&&!reduce){
+  const q=(el,p,d)=>gsap.quickTo(el,p,{duration:d,ease:'power3'});
+  const mx=q(me,'x',1),my=q(me,'y',1),bx=q(bg,'x',1.4),by=q(bg,'y',1.4),hx=q(halo,'x',1.2),hy=q(halo,'y',1.2);
+  hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+   mx(nx*-26);my(ny*-12);bx(nx*44);by(ny*26);hx(nx*-14);hy(ny*-9);
+   me.style.setProperty('--lx',(50-nx*90)+'%');me.style.setProperty('--ly',(30+ny*40)+'%')});
+  hero.addEventListener('mouseleave',()=>{mx(0);my(0);bx(0);by(0);hx(0);hy(0)})}
+ const cv=document.querySelector('.hero .dust'),cx=cv.getContext('2d');let W,H,P=[];const dpr=Math.min(devicePixelRatio,2);
+ function size(){W=cv.width=hero.clientWidth*dpr;H=cv.height=hero.clientHeight*dpr;P=Array.from({length:innerWidth<760?40:90},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.4)*dpr,s:(Math.random()*.25+.05)*dpr,a:Math.random()*.6+.15,t:Math.random()*6.28}))}
+ size();addEventListener('resize',size);let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+ (function loop(){if(vis&&!reduce){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.s;p.t+=.012;p.x+=Math.sin(p.t)*.25*dpr;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+  cx.globalAlpha=p.a*(.6+.4*Math.sin(p.t*2));cx.fillStyle='#e9c878';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}requestAnimationFrame(loop)})();
+})();
 
 // hero parallax
-gsap.to('.hero .frame',{scale:1.15,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero .bg',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero .me',{scale:1.1,yPercent:-4,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero .halo svg',{rotation:120,scale:1.25,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.hero .name',{yPercent:-40,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
 // marquee
