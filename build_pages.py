@@ -118,6 +118,14 @@ main h2 em{color:var(--gold)}
 .facts{background:rgba(79,38,131,.18)}
 .ph-grid figure{border:1px solid rgba(242,193,78,.25);border-radius:10px}
 ::selection{background:var(--gold);color:var(--bg)}
+
+/* phone polish */
+.top{background:linear-gradient(180deg,var(--bg) 0%,rgba(12,8,18,.96) 55%,rgba(12,8,18,0) 100%)}
+@media (max-width:860px){
+ .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ph-grid figcaption{left:8px;right:8px;bottom:7px;font-size:9.5px;letter-spacing:.08em}
+ .hero .ph img[src="/photos/p01.jpg"]{object-position:30% 22%}
+}
 """
 
 MOTION = r"""<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
