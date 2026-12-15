@@ -75,7 +75,7 @@ a{color:inherit;text-decoration:none}
 .hero .mono{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;font-family:var(--display);font-size:min(66vw,118vh);line-height:.8;color:#dfdde5;-webkit-text-stroke:0;letter-spacing:-.04em;user-select:none}
 .hero .mono span{display:inline-block}
 .hero .grid{position:absolute;inset:0;background-image:linear-gradient(#e2e0e7 1px,transparent 1px),linear-gradient(90deg,#e2e0e7 1px,transparent 1px);background-size:80px 80px;opacity:.45;mask:radial-gradient(70% 60% at 50% 45%,#000,transparent)}
-.hero .me{position:absolute;left:50%;bottom:0;height:88svh;transform:translateX(-50%);z-index:3}
+.hero .me{position:absolute;left:50%;bottom:0;height:min(88svh,calc(100svh - 124px));transform:translateX(-50%);z-index:3}
 .hero .me img{height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(20,10,30,.25))}
 .hero .card{position:absolute;z-index:4;left:5vw;bottom:14vh;width:clamp(150px,13vw,220px);perspective:900px}
 .tc{position:relative;aspect-ratio:5/7;border-radius:12px;padding:7px;background:linear-gradient(135deg,#8a6a1c,#ffe39a 30%,#b8902f 55%,#fff1c2 75%,#9b7524);box-shadow:0 18px 40px rgba(30,15,50,.35);transform-style:preserve-3d;transition:transform .2s}
@@ -210,6 +210,13 @@ a{color:inherit;text-decoration:none}
 footer{background:#07050b;color:var(--mute);padding:26px 3.2vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em}
 footer a:hover{color:var(--gold)}
 
+@media (min-width:861px) and (max-width:1199px){
+ .kit .gear{width:min(46vw,62vh);left:58%}
+ .kit .info{width:min(260px,26vw)}
+ .final .in{width:56%}
+ .final h2{font-size:clamp(38px,4.8vw,104px)}
+ .final .me2{height:80svh}
+}
 @media (max-width:860px){
  .bar .who{display:none}
  .menu{grid-template-columns:1fr}.menu .shade{display:none}
@@ -217,16 +224,16 @@ footer a:hover{color:var(--gold)}
  .hero .card{left:4vw;bottom:auto;top:15vh;width:104px}.hero .cap{display:none}
  .hero .sig{right:4vw;bottom:auto;top:17vh;width:150px}
  .hero h1{top:74px;font-size:10px;letter-spacing:.3em}
- .moments .title{top:11vh;white-space:normal;font-size:19vw;line-height:.86}
- .mo{width:56vw}.moments .track{gap:10vw;padding:0 22vw}
+ .moments .title{top:11vh;white-space:normal;font-size:min(19vw,118px);line-height:.86}
+ .mo{width:min(56vw,300px)}.moments .track{gap:10vw;padding:0 22vw}
  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.2)}
  .kit .gear{width:86vw;top:48%}.kit .info{width:auto;right:4vw;bottom:15vh}.kit .count{display:none}.kit .cta{display:none}.kit .title{top:12vh}
  .films .head{flex-direction:column;align-items:flex-start}
  .frow{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}.frow::-webkit-scrollbar{display:none}.frow>*{scroll-snap-align:start}
- .fc{width:78vw}
+ .fc{width:min(78vw,440px)}
  .collage{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:auto;aspect-ratio:3/2.6}
  .collage figure:nth-child(n){margin:0}
- .pol{justify-content:flex-start;overflow-x:auto;padding:20px 8vw 30px;gap:18px;scroll-snap-type:x mandatory}.pc{width:62vw;scroll-snap-align:center}
+ .pol{justify-content:flex-start;overflow-x:auto;padding:20px 8vw 30px;gap:18px;scroll-snap-type:x mandatory}.pc{width:min(62vw,320px);scroll-snap-align:center}
  .final{flex-direction:column;align-items:center}.final .in{width:100%;padding:14vh 5vw 4vh}.final .me2{position:relative;height:auto;width:88vw;right:auto;order:2}.final .me2 img{width:100%;height:auto}
 }
 @media (prefers-reduced-motion:reduce){.logos .row{animation:none}.hero .wipe{display:none}.quote .pix{display:none}.quote .stack figure{opacity:1}.kit .gear img:first-child,.kit .info .step:first-child{opacity:1}}
@@ -421,7 +428,7 @@ if(!mobile){const h=document.querySelector('.hero');const mo=gsap.quickTo('.hero
  h.addEventListener('mousemove',e=>{const n=e.clientX/innerWidth-.5;mo(n*-50);me(n*18)})}
 // hero pin + diagonal wipe
 gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=90%',scrub:true,pin:true}})
- .to('.hero .me',{scale:1.08,yPercent:4,ease:'none'},0)
+ .fromTo('.hero .me',{scale:1,yPercent:0},{scale:1.08,yPercent:4,ease:'none',immediateRender:false},0)
  .to('.hero .mono',{scale:1.2,opacity:.4,ease:'none'},0)
  .to('.hero .wipe',{clipPath:'polygon(0 -14%,100% 0%,100% 100%,0 100%)',ease:'power1.in'},0);
 
