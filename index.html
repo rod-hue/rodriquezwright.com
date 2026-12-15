@@ -51,7 +51,8 @@ a{color:inherit;text-decoration:none}
 .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
 
 /* top bar + menu */
-.bar{position:fixed;z-index:80;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 3.2vw;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.bar{position:fixed;z-index:80;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 3.2vw;pointer-events:none;color:#fff;transition:color .35s}
+.bar.lt{color:#16101f}
 .bar>*{pointer-events:auto}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:20px;letter-spacing:.04em}
 .logo svg{width:30px;height:30px}
@@ -221,6 +222,7 @@ footer a:hover{color:var(--gold)}
  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.2)}
  .kit .gear{width:86vw;top:48%}.kit .info{width:auto;right:4vw;bottom:15vh}.kit .count{display:none}.kit .cta{display:none}.kit .title{top:12vh}
  .films .head{flex-direction:column;align-items:flex-start}
+ .frow{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}.frow::-webkit-scrollbar{display:none}.frow>*{scroll-snap-align:start}
  .fc{width:78vw}
  .collage{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:auto;aspect-ratio:3/2.6}
  .collage figure:nth-child(n){margin:0}
@@ -432,6 +434,16 @@ gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.moments',start
   cur.textContent=String(bi+1).padStart(2,'0');document.querySelector('.moments .bar2').style.width=(this.progress*100)+'%'}}});
 gsap.from('.moments .title',{yPercent:40,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.moments',start:'top 70%'}});
 
+// bar colour: dark ink over light sections, white elsewhere
+const bar=document.querySelector('.bar');let tk=0;
+const wipe=document.querySelector('.hero .wipe');
+const inWipe=(x,y)=>{const r=wipe.getBoundingClientRect();if(y<r.top||y>r.bottom)return false;const m=getComputedStyle(wipe).clipPath.match(/polygon\((.*)\)/);if(!m)return false;
+ const v=(t,L)=>t.endsWith('%')?parseFloat(t)/100*L:parseFloat(t);const P=m[1].split(',').map(q=>{const [a,b]=q.trim().split(/\s+/);return [r.left+v(a,r.width),r.top+v(b,r.height)]});
+ let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins};
+const tone=()=>{if(wipe&&inWipe(26,38))return false;for(const e of document.elementsFromPoint(26,38)){if(e.closest('.bar,#menu'))continue;const sec=e.closest('section');return !!(sec&&sec.matches('.hero,.build,.r212'))}return false};
+const setTone=()=>bar.classList.toggle('lt',tone());
+gsap.ticker.add(()=>{if(++tk%6===0)setTone()});addEventListener('scroll',setTone,{passive:true});setTone();
+
 // QUOTE pixel dissolve
 const pix=document.querySelector('.quote .pix'),cols=mobile?8:16,rows=Math.ceil(cols*innerHeight/innerWidth);pix.style.setProperty('--c',cols);
 for(let i=0;i<cols*rows;i++)pix.appendChild(document.createElement('i'));
@@ -462,7 +474,7 @@ if(!mobile){const g=document.querySelector('.kit .gear');const gx=gsap.quickTo(g
 
 // FILMS drift
 const fr=document.querySelector('.frow');
-gsap.fromTo(fr,{x:()=>innerWidth*.15},{x:()=>-(fr.scrollWidth-innerWidth*.85),ease:'none',scrollTrigger:{trigger:'.films',start:'top bottom',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
+if(!mobile)gsap.fromTo(fr,{x:()=>innerWidth*.15},{x:()=>-(fr.scrollWidth-innerWidth*.85),ease:'none',scrollTrigger:{trigger:'.films',start:'top bottom',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
 gsap.from('.films h2',{yPercent:60,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.films',start:'top 75%'}});
 
 // BUILD collage
