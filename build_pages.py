@@ -126,6 +126,22 @@ main h2 em{color:var(--gold)}
  .ph-grid figcaption{left:8px;right:8px;bottom:7px;font-size:9.5px;letter-spacing:.08em}
  .hero .ph img[src="/photos/p01.jpg"]{object-position:30% 22%}
 }
+
+/* photography hero: keep the title clear of the face on laptops */
+@media (min-width:861px){
+ .hero:has(img[src="/photos/p01.jpg"]) .hero-in{margin-left:auto;max-width:min(760px,58vw);text-align:right}
+ .hero:has(img[src="/photos/p01.jpg"]) .kick{flex-direction:row-reverse}
+ .hero:has(img[src="/photos/p01.jpg"]) .dek{margin-left:auto}
+ .hero:has(img[src="/photos/p01.jpg"]) .cue{display:none}
+ .hero:has(img[src="/photos/p01.jpg"]) h1{font-size:clamp(54px,7.4vw,130px)}
+}
+
+/* short laptop screens: smaller hero title so it stays below faces */
+@media (min-width:861px) and (max-height:820px){
+ .hero h1{font-size:clamp(48px,6.6vw,104px);margin:12px 0 14px}
+ .hero-in{padding-bottom:clamp(36px,6vh,70px)}
+ .dek{font-size:17px}
+}
 """
 
 MOTION = r"""<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
