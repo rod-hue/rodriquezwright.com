@@ -140,7 +140,7 @@ main h2 em{color:var(--gold)}
 
 /* photography hero: keep the title clear of the face on laptops */
 @media (min-width:861px){
- .hero:has(img[src="/photos/p01.jpg"]) .hero-in{margin-left:auto;max-width:min(760px,58vw);text-align:right}
+ .hero:has(img[src="/photos/p01.jpg"]) .hero-in{margin-left:auto;max-width:min(1100px,60vw);text-align:right}
  .hero:has(img[src="/photos/p01.jpg"]) .kick{flex-direction:row-reverse}
  .hero:has(img[src="/photos/p01.jpg"]) .dek{margin-left:auto}
  .hero:has(img[src="/photos/p01.jpg"]) .cue{display:none}
@@ -153,6 +153,10 @@ main h2 em{color:var(--gold)}
  .hero-in{padding-bottom:clamp(36px,6vh,70px)}
  .dek{font-size:17px}
 }
+
+/* big monitors: scale reading text and nav */
+@media (min-width:1800px){main,.top,.hero-in .dek,.hero-in .kick{zoom:1.1}}
+@media (min-width:2300px){main,.top,.hero-in .dek,.hero-in .kick{zoom:1.25}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AboutPage", "WebPage"], "@id": "https://rodriquezwright.com/campaigns/#page", "url": "https://rodriquezwright.com/campaigns/", "name": "Rodriquez Wright II | Political Strategist and Campaign Manager", "description": "The political career of Rodriquez Wright II: Nashville races, national field programs, Bloomberg 2020 in Tennessee, and campaign management through Leo Operations.", "isPartOf": {"@id": "https://rodriquezwright.com/#website"}, "about": {"@id": "https://rodriquezwright.com/#person"}, "mainEntity": {"@id": "https://rodriquezwright.com/#person"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://rodriquezwright.com/img/capitol.jpg"}}, {"@type": "WebSite", "@id": "https://rodriquezwright.com/#website", "url": "https://rodriquezwright.com/", "name": "Rodriquez Wright II"}, {"@type": "Person", "@id": "https://rodriquezwright.com/#person", "name": "Rodriquez Wright II", "alternateName": ["Rod Wright", "Rod212", "Rodriquez Wright", "Rodriguez Wright", "Rodriguez Wright II", "Rod Wright II"], "url": "https://rodriquezwright.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rodriquez Wright II", "item": "https://rodriquezwright.com/"}, {"@type": "ListItem", "position": 2, "name": "Fourteen years in campaigns", "item": "https://rodriquezwright.com/campaigns/"}]}]}</script>
 </head>

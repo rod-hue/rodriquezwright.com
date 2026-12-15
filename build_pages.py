@@ -129,7 +129,7 @@ main h2 em{color:var(--gold)}
 
 /* photography hero: keep the title clear of the face on laptops */
 @media (min-width:861px){
- .hero:has(img[src="/photos/p01.jpg"]) .hero-in{margin-left:auto;max-width:min(760px,58vw);text-align:right}
+ .hero:has(img[src="/photos/p01.jpg"]) .hero-in{margin-left:auto;max-width:min(1100px,60vw);text-align:right}
  .hero:has(img[src="/photos/p01.jpg"]) .kick{flex-direction:row-reverse}
  .hero:has(img[src="/photos/p01.jpg"]) .dek{margin-left:auto}
  .hero:has(img[src="/photos/p01.jpg"]) .cue{display:none}
@@ -142,6 +142,10 @@ main h2 em{color:var(--gold)}
  .hero-in{padding-bottom:clamp(36px,6vh,70px)}
  .dek{font-size:17px}
 }
+
+/* big monitors: scale reading text and nav */
+@media (min-width:1800px){main,.top,.hero-in .dek,.hero-in .kick{zoom:1.1}}
+@media (min-width:2300px){main,.top,.hero-in .dek,.hero-in .kick{zoom:1.25}}
 """
 
 MOTION = r"""<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
