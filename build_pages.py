@@ -123,7 +123,10 @@ main h2 em{color:var(--gold)}
 .top{background:linear-gradient(180deg,var(--bg) 0%,rgba(12,8,18,.96) 55%,rgba(12,8,18,0) 100%)}
 @media (max-width:860px){
  .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .ph-grid figcaption{left:8px;right:8px;bottom:7px;font-size:9.5px;letter-spacing:.08em}
+ .ph-grid figcaption{left:8px;right:8px;bottom:7px;font-size:11px;letter-spacing:.06em}
+ .disco .y,.disco .go{font-size:11.5px}
+ .fgrid .fl figcaption span{font-size:11.5px}
+ .disco ol li{margin:0}.disco ol a{display:inline-block;padding:7px 0}
  .hero .ph img[src="/photos/p01.jpg"]{object-position:30% 22%}
 }
 
@@ -134,6 +137,11 @@ main h2 em{color:var(--gold)}
  .hero:has(img[src="/photos/p01.jpg"]) .dek{margin-left:auto}
  .hero:has(img[src="/photos/p01.jpg"]) .cue{display:none}
  .hero:has(img[src="/photos/p01.jpg"]) h1{font-size:clamp(54px,7.4vw,130px)}
+}
+
+/* about hero: portrait photo on the right on wide screens so the title never touches the face */
+@media (min-width:861px){
+ .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph{left:40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
 }
 
 /* short laptop screens: smaller hero title so it stays below faces */
@@ -286,7 +294,7 @@ urls = []
 urls.append(page('about', 'About Rodriquez Wright II | Strategist, Publisher, Artist',
   'Rodriquez Wright II is a Nashville-based political strategist, founder of Leo Operations, publisher of Washington DC Magazine and the recording artist Rod212.',
   'About', 'Rodriquez <em>Wright II</em>', 'Political strategist. Publisher. Recording artist. One person behind three very different rooms.',
-  'img/rodriquez-wright-ii-portrait.jpg', 'Rodriquez Wright II',
+  'img/rw-hall-suit.jpg', 'Rodriquez Wright II in a black suit',
   """
 <p><strong>Rodriquez Wright II</strong>, known as <strong>Rod Wright</strong> (his first name is often misspelled "Rodriguez"), is an American political organizer, media entrepreneur and hip-hop recording artist based in Nashville, Tennessee. He founded the political consulting and media firm <a href="https://leooperations.com/">Leo Operations</a>, he is the founder and editor-in-chief of <a href="https://www.washingtondcmagazine.com/">Washington DC Magazine</a>, and he records and produces music under the name <a href="/rod212/">Rod212</a>.</p>
 <div class="facts"><div><b>14 years</b><span>in campaigns</span></div><div><b>25 states</b><span>worked</span></div><div><b>1,000+</b><span>events photographed</span></div><div><b>2.8M+</b><span>Spotify streams as Rod212</span></div></div>
@@ -491,7 +499,7 @@ def _film_body():
 urls.append(page('film', 'Rodriquez Wright II | Videographer and Filmmaker, Rod Wright Films',
   'Rodriquez Wright II (Rod Wright) is a Nashville videographer and filmmaker: campaign ads, endorsements, event films, documentaries and music videos through Leo Operations.',
   'The filmmaker', 'Rod Wright <em>Films</em>', 'Campaign ads, event films and documentaries, directed and shot by Rodriquez Wright II.',
-  'work/tsu.jpg', 'TSU Homecoming 2025 film by Rodriquez Wright II', _film_body(), [LEO, ('Leo Operations on YouTube', 'https://www.youtube.com/@leooperations')], 'CollectionPage'))
+  'photos/p04.jpg', 'Rodriquez Wright II filming an event', _film_body(), [LEO, ('Leo Operations on YouTube', 'https://www.youtube.com/@leooperations')], 'CollectionPage'))
 
 PRESS = [
  ('rodriquez-wright-headshot', 'Rodriquez Wright, official headshot', 'Official headshot'),

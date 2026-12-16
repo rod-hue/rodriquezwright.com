@@ -134,7 +134,10 @@ main h2 em{color:var(--gold)}
 .top{background:linear-gradient(180deg,var(--bg) 0%,rgba(12,8,18,.96) 55%,rgba(12,8,18,0) 100%)}
 @media (max-width:860px){
  .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .ph-grid figcaption{left:8px;right:8px;bottom:7px;font-size:9.5px;letter-spacing:.08em}
+ .ph-grid figcaption{left:8px;right:8px;bottom:7px;font-size:11px;letter-spacing:.06em}
+ .disco .y,.disco .go{font-size:11.5px}
+ .fgrid .fl figcaption span{font-size:11.5px}
+ .disco ol li{margin:0}.disco ol a{display:inline-block;padding:7px 0}
  .hero .ph img[src="/photos/p01.jpg"]{object-position:30% 22%}
 }
 
@@ -145,6 +148,11 @@ main h2 em{color:var(--gold)}
  .hero:has(img[src="/photos/p01.jpg"]) .dek{margin-left:auto}
  .hero:has(img[src="/photos/p01.jpg"]) .cue{display:none}
  .hero:has(img[src="/photos/p01.jpg"]) h1{font-size:clamp(54px,7.4vw,130px)}
+}
+
+/* about hero: portrait photo on the right on wide screens so the title never touches the face */
+@media (min-width:861px){
+ .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph{left:40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
 }
 
 /* short laptop screens: smaller hero title so it stays below faces */

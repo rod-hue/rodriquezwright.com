@@ -134,7 +134,10 @@ main h2 em{color:var(--gold)}
 .top{background:linear-gradient(180deg,var(--bg) 0%,rgba(12,8,18,.96) 55%,rgba(12,8,18,0) 100%)}
 @media (max-width:860px){
  .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .ph-grid figcaption{left:8px;right:8px;bottom:7px;font-size:9.5px;letter-spacing:.08em}
+ .ph-grid figcaption{left:8px;right:8px;bottom:7px;font-size:11px;letter-spacing:.06em}
+ .disco .y,.disco .go{font-size:11.5px}
+ .fgrid .fl figcaption span{font-size:11.5px}
+ .disco ol li{margin:0}.disco ol a{display:inline-block;padding:7px 0}
  .hero .ph img[src="/photos/p01.jpg"]{object-position:30% 22%}
 }
 
@@ -145,6 +148,11 @@ main h2 em{color:var(--gold)}
  .hero:has(img[src="/photos/p01.jpg"]) .dek{margin-left:auto}
  .hero:has(img[src="/photos/p01.jpg"]) .cue{display:none}
  .hero:has(img[src="/photos/p01.jpg"]) h1{font-size:clamp(54px,7.4vw,130px)}
+}
+
+/* about hero: portrait photo on the right on wide screens so the title never touches the face */
+@media (min-width:861px){
+ .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph{left:40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
 }
 
 /* short laptop screens: smaller hero title so it stays below faces */
@@ -161,12 +169,12 @@ main h2 em{color:var(--gold)}
 /* big monitors: let photo and film grids use the width */
 @media (min-width:1800px){.ph-grid,.fgrid{width:min(1500px,74vw);margin-left:50%!important;margin-right:0!important;transform:translateX(-50%)}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["CollectionPage", "WebPage"], "@id": "https://rodriquezwright.com/film/#page", "url": "https://rodriquezwright.com/film/", "name": "Rodriquez Wright II | Videographer and Filmmaker, Rod Wright Films", "description": "Rodriquez Wright II (Rod Wright) is a Nashville videographer and filmmaker: campaign ads, endorsements, event films, documentaries and music videos through Leo Operations.", "isPartOf": {"@id": "https://rodriquezwright.com/#website"}, "about": {"@id": "https://rodriquezwright.com/#person"}, "mainEntity": {"@id": "https://rodriquezwright.com/#person"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://rodriquezwright.com/work/tsu.jpg"}}, {"@type": "WebSite", "@id": "https://rodriquezwright.com/#website", "url": "https://rodriquezwright.com/", "name": "Rodriquez Wright II"}, {"@type": "Person", "@id": "https://rodriquezwright.com/#person", "name": "Rodriquez Wright II", "alternateName": ["Rod Wright", "Rod212", "Rodriquez Wright", "Rodriguez Wright", "Rodriguez Wright II", "Rod Wright II"], "url": "https://rodriquezwright.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rodriquez Wright II", "item": "https://rodriquezwright.com/"}, {"@type": "ListItem", "position": 2, "name": "Rod Wright Films", "item": "https://rodriquezwright.com/film/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["CollectionPage", "WebPage"], "@id": "https://rodriquezwright.com/film/#page", "url": "https://rodriquezwright.com/film/", "name": "Rodriquez Wright II | Videographer and Filmmaker, Rod Wright Films", "description": "Rodriquez Wright II (Rod Wright) is a Nashville videographer and filmmaker: campaign ads, endorsements, event films, documentaries and music videos through Leo Operations.", "isPartOf": {"@id": "https://rodriquezwright.com/#website"}, "about": {"@id": "https://rodriquezwright.com/#person"}, "mainEntity": {"@id": "https://rodriquezwright.com/#person"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://rodriquezwright.com/photos/p04.jpg"}}, {"@type": "WebSite", "@id": "https://rodriquezwright.com/#website", "url": "https://rodriquezwright.com/", "name": "Rodriquez Wright II"}, {"@type": "Person", "@id": "https://rodriquezwright.com/#person", "name": "Rodriquez Wright II", "alternateName": ["Rod Wright", "Rod212", "Rodriquez Wright", "Rodriguez Wright", "Rodriguez Wright II", "Rod Wright II"], "url": "https://rodriquezwright.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rodriquez Wright II", "item": "https://rodriquezwright.com/"}, {"@type": "ListItem", "position": 2, "name": "Rod Wright Films", "item": "https://rodriquezwright.com/film/"}]}]}</script>
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
 <header class="top"><a class="mark" href="/">RW II</a><button class="menu" aria-expanded="false" aria-controls="pnav">Menu</button><nav aria-label="Pages" id="pnav"><ul><li><a href="/about/">About</a></li><li><a href="/campaigns/">Campaigns</a></li><li><a href="/publisher/">Publisher</a></li><li><a href="/writing/">Writing</a></li><li><a href="/guides/">Guides</a></li><li><a href="/photography/">Photography</a></li><li><a href="/film/" aria-current="page">Film</a></li><li><a href="/rod212/">Rod212</a></li><li><a href="/press/">Press</a></li><li><a href="/#hire">Work with him</a></li></ul></nav></header>
-<section class="hero"><div class="ph"><img style="object-position:18% 58%;transform-origin:18% 58%" src="/work/tsu.jpg" alt="TSU Homecoming 2025 film by Rodriquez Wright II"></div><div class="hero-in"><span class="kick">The filmmaker</span><h1>Rod Wright <em>Films</em></h1><p class="dek">Campaign ads, event films and documentaries, directed and shot by Rodriquez Wright II.</p></div><div class="cue" aria-hidden="true">Scroll</div></section>
+<section class="hero"><div class="ph"><img style="object-position:36% 34%;transform-origin:36% 34%" src="/photos/p04.jpg" alt="Rodriquez Wright II filming an event"></div><div class="hero-in"><span class="kick">The filmmaker</span><h1>Rod Wright <em>Films</em></h1><p class="dek">Campaign ads, event films and documentaries, directed and shot by Rodriquez Wright II.</p></div><div class="cue" aria-hidden="true">Scroll</div></section>
 <main>
 
 <style>.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0 34px}.fl{margin:0}.fl img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}.fl figcaption{font-size:15px;margin-top:8px;line-height:1.4}.fl figcaption span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}</style>
