@@ -25,6 +25,24 @@ def clean(t):
     return re.sub(r'\s+', ' ', t)
 
 
+ENDS = ('.', '!', '?', '"', '\u201d', '\u2019', "'", ')')
+
+
+def full_excerpt(a):
+    """The feed cuts summaries off mid-word; use the article's own meta description instead."""
+    if a['excerpt'].rstrip().endswith(ENDS):
+        return a['excerpt']
+    try:
+        req = urllib.request.Request(a['url'], headers={'User-Agent': 'rodriquezwright.com refresh'})
+        page = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+        m = re.search(r'<meta (?:name="description"|property="og:description") content="([^"]+)"', page)
+        if m and len(clean(m.group(1))) >= 40:
+            return clean(m.group(1))
+    except Exception as e:
+        print('could not fetch description for', a['url'], e)
+    return a['excerpt']
+
+
 def fetch():
     req = urllib.request.Request(FEED, headers={'User-Agent': 'rodriquezwright.com refresh'})
     root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
@@ -46,7 +64,13 @@ def main():
     arts = json.load(open(DATA))
     have = {a['url'] for a in arts}
     new = [a for a in fetch() if a['url'] not in have]
-    if not new:
+    fixed = 0
+    for a in arts + new:
+        e = full_excerpt(a)
+        if e != a['excerpt']:
+            a['excerpt'] = e
+            fixed += 1
+    if not new and not fixed:
         print('no new stories')
         return
     arts = sorted(arts + new, key=lambda a: a['date'], reverse=True)
@@ -77,7 +101,7 @@ def main():
     if w2 == w:
         sys.exit('writing list not found')
     open('writing/index.html', 'w').write(w2)
-    print('CHANGED', len(new), 'new:', '; '.join(a['title'][:50] for a in new))
+    print('CHANGED', len(new), 'new,', fixed, 'summaries fixed:', '; '.join(a['title'][:50] for a in new))
 
 
 if __name__ == '__main__':
