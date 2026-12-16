@@ -146,6 +146,9 @@ main h2 em{color:var(--gold)}
 /* big monitors: scale reading text and nav */
 @media (min-width:1800px){main,.top,.hero-in .dek,.hero-in .kick{zoom:1.1}}
 @media (min-width:2300px){main,.top,.hero-in .dek,.hero-in .kick{zoom:1.25}}
+
+/* big monitors: let photo and film grids use the width */
+@media (min-width:1800px){.ph-grid,.fgrid{width:min(1500px,74vw);margin-left:50%!important;margin-right:0!important;transform:translateX(-50%)}}
 """
 
 MOTION = r"""<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
