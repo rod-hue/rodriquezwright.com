@@ -150,9 +150,13 @@ main h2 em{color:var(--gold)}
  .hero:has(img[src="/photos/p01.jpg"]) h1{font-size:clamp(54px,7.4vw,130px)}
 }
 
-/* about hero: portrait photo on the right on wide screens so the title never touches the face */
+/* portrait hero photos sit on the right on wide screens so the title never touches the face */
 @media (min-width:861px){
- .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph{left:40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+ .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph,.hero:has(img[src="/img/capitol.jpg"]) .ph,.hero:has(img[src="/img/rw-press-suit.jpg"]) .ph{left:40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+}
+
+@media (min-width:1600px){
+ .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph,.hero:has(img[src="/img/capitol.jpg"]) .ph,.hero:has(img[src="/img/rw-press-suit.jpg"]) .ph{left:50%}
 }
 
 /* short laptop screens: smaller hero title so it stays below faces */

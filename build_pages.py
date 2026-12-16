@@ -139,9 +139,13 @@ main h2 em{color:var(--gold)}
  .hero:has(img[src="/photos/p01.jpg"]) h1{font-size:clamp(54px,7.4vw,130px)}
 }
 
-/* about hero: portrait photo on the right on wide screens so the title never touches the face */
+/* portrait hero photos sit on the right on wide screens so the title never touches the face */
 @media (min-width:861px){
- .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph{left:40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+ .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph,.hero:has(img[src="/img/capitol.jpg"]) .ph,.hero:has(img[src="/img/rw-press-suit.jpg"]) .ph{left:40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+}
+
+@media (min-width:1600px){
+ .hero:has(img[src="/img/rw-hall-suit.jpg"]) .ph,.hero:has(img[src="/img/capitol.jpg"]) .ph,.hero:has(img[src="/img/rw-press-suit.jpg"]) .ph{left:50%}
 }
 
 /* short laptop screens: smaller hero title so it stays below faces */
@@ -532,7 +536,7 @@ def _press_body():
 urls.append(page('press', 'Rodriquez Wright | Official Press Photos and Bio',
   'Official press photos and bio of Rodriquez Wright (Rodriquez Wright II), political strategist, founder of Leo Operations and editor-in-chief of Washington DC Magazine.',
   'Press', 'Rodriquez <em>Wright</em>', 'Official photos and a short bio for press, programs and publications.',
-  'press/rodriquez-wright-portrait.jpg', 'Rodriquez Wright', _press_body(), [LEO, WDCM, ('Wikimedia Commons: Rodriquez Wright II', 'https://commons.wikimedia.org/wiki/Category:Rodriquez_Wright_II')], 'ImageGallery'))
+  'img/rw-press-suit.jpg', 'Rodriquez Wright in a black suit', _press_body(), [LEO, WDCM, ('Wikimedia Commons: Rodriquez Wright II', 'https://commons.wikimedia.org/wiki/Category:Rodriquez_Wright_II')], 'ImageGallery'))
 
 import subprocess, datetime
 def lastmod(u):
