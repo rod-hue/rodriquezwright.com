@@ -212,8 +212,93 @@ a{color:inherit;text-decoration:none}
 footer{background:#07050b;color:var(--mute);padding:26px 3.2vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em}
 footer a:hover{color:var(--gold)}
 
-@media (min-width:1800px){.bar .logo,.burger,.hero h1,.hero .card,.hero .sig,.hero .scroll,.mo h3,.mo p,.moments .tl,.quote .q p,.stats .nums span,.kit .info,.kit .pill,.logos .row,.films .head p,.fc h3,.fc p,.build .top p,.build figcaption,.build .foot,.r212 .lede,.pc .t,.r212 .act,.final .in>p,.final .pill{zoom:1.15}}
-@media (min-width:2300px){.bar .logo,.burger,.hero h1,.hero .card,.hero .sig,.hero .scroll,.mo h3,.mo p,.moments .tl,.quote .q p,.stats .nums span,.kit .info,.kit .pill,.logos .row,.films .head p,.fc h3,.fc p,.build .top p,.build figcaption,.build .foot,.r212 .lede,.pc .t,.r212 .act,.final .in>p,.final .pill{zoom:1.35}}
+
+/* ROOMS stacking cards */
+.rooms{position:relative;background:var(--ink);padding:16vh 3.2vw 8vh}
+.rooms .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;margin-bottom:8vh}
+.rooms .hd h2{font-size:clamp(52px,8.4vw,160px)}
+.rooms .hd h2 em{font-style:normal;color:var(--gold)}
+.rooms .hd p{max-width:34ch;color:#cfc8da;font-size:16px;line-height:1.6}
+.room{position:sticky;top:11vh;height:80vh;margin-bottom:40vh;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);transform-origin:50% 0;box-shadow:0 -24px 60px rgba(0,0,0,.4)}
+.room.r1{background:var(--purple);color:#fff}
+.room.r2{background:var(--paper);color:#16101f}
+.room.r3{background:var(--gold);color:#16101f}
+.room figure{position:relative;overflow:hidden;margin:0}
+.room figure img{width:100%;height:100%;object-fit:cover}
+.room .tx{position:relative;padding:6vh 3.6vw 5vh;display:flex;flex-direction:column;justify-content:flex-end;gap:2.6vh}
+.room .n{position:absolute;top:4vh;right:3.2vw;font-family:var(--display);font-size:clamp(64px,8vw,150px);line-height:.8;opacity:.22}
+.room .k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+.room h3{font-family:var(--display);font-size:clamp(44px,5.4vw,104px);line-height:.88;text-transform:uppercase;font-weight:400}
+.room p{font-size:clamp(15px,1.15vw,20px);line-height:1.6;max-width:46ch}
+.room ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;border-top:1px solid currentColor;padding-top:2.4vh}
+.room li b{display:block;font-family:var(--display);font-size:clamp(28px,2.7vw,50px);font-weight:400;line-height:1}
+.room li span{display:block;margin-top:6px;font-size:12px;line-height:1.4;letter-spacing:.04em}
+.room.r1 li span{color:#ddd3ee}.room.r2 li span{color:#4b4456}.room.r3 li span{color:#3a2c12}
+.room .pill{align-self:flex-start}
+.room:last-of-type{margin-bottom:4vh}
+.room.r1 .pill{background:#fff;color:var(--purple)}
+.room.r2 .pill{background:var(--purple);color:#fff}
+.room.r3 .pill{background:#16101f;color:var(--gold)}
+/* RECORD timeline */
+.record{position:relative;background:var(--paper);color:#16101f;padding:16vh 3.2vw 10vh}
+.record .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw}
+.record .yr{position:sticky;top:14vh;align-self:start}
+.record .kk{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--purple);margin-bottom:2.4vh;font-weight:700}
+.record h2{font-size:clamp(52px,6.4vw,124px);color:#16101f}
+.record .big{font-family:var(--display);font-size:clamp(120px,16vw,320px);line-height:.82;color:var(--purple);margin-top:3vh;height:.82em;overflow:hidden}
+.record .big b{display:block;font-weight:400}
+.record ol{list-style:none;position:relative;padding-left:40px}
+.record ol::before{content:"";position:absolute;left:7px;top:6px;bottom:0;width:2px;background:rgba(22,16,31,.12)}
+.record .line{position:absolute;left:7px;top:6px;bottom:0;width:2px;background:var(--purple);transform-origin:0 0;transform:scaleY(0)}
+.record li{position:relative;padding-bottom:9vh}
+.record li:last-child{padding-bottom:4vh}
+.record li::before{content:"";position:absolute;left:-40px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--purple);transition:background .3s,border-color .3s,transform .3s}
+.record li.on::before{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+.record time{font-family:var(--display);font-size:24px;color:var(--purple);letter-spacing:.03em}
+.record li h3{font-size:clamp(22px,2vw,34px);line-height:1.15;margin:.35em 0 .45em;font-weight:700;letter-spacing:-.01em}
+.record li p{font-size:16px;line-height:1.7;color:#463f52;max-width:54ch}
+.record .pill{margin-left:40px}
+/* MAG names + stories */
+.mag{position:relative;background:var(--ink);padding:14vh 0 12vh;overflow:hidden}
+.mag .kick{padding:0 3.2vw;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:3vh}
+.mag .rowt{white-space:nowrap;font-family:var(--display);font-size:clamp(60px,9.4vw,180px);line-height:1.04;text-transform:uppercase;will-change:transform}
+.mag .rowt span{display:inline-block;margin-right:.3em}
+.mag .rowt .o{color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.mag .rowt .p{color:#8f66d6}
+.mag .rowt .x{color:var(--gold);font-size:.5em;vertical-align:middle}
+.mag .list{margin:12vh 3.2vw 0;border-top:1px solid rgba(255,255,255,.16)}
+.mag .list h2{font-size:clamp(40px,4.6vw,88px);margin:0 0 4vh;padding-top:6vh}
+.mag .list a{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:3vw;align-items:center;padding:3vh 0;border-bottom:1px solid rgba(255,255,255,.16);transition:padding .45s var(--ease),color .3s}
+.mag .list a:hover{padding-left:1.6vw;color:var(--gold)}
+.mag .list time{font-size:12px;letter-spacing:.16em;color:#cfc8da;text-transform:uppercase}
+.mag .list h3{font-size:clamp(19px,1.9vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.mag .list i{font-style:normal;font-size:24px;justify-self:end}
+.mag .list img{display:none}
+.mag .peek{position:fixed;left:0;top:0;width:320px;aspect-ratio:3/2;border-radius:12px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-4deg);transition:opacity .25s,transform .45s var(--ease);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.mag .peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.mag .peek img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mag .foot{margin:6vh 3.2vw 0;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#cfc8da;font-size:14px;flex-wrap:wrap}
+@media (hover:none){.mag .peek{display:none}}
+/* LIT statement */
+.lit{position:relative;background:var(--purple);height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 3.2vw;overflow:hidden}
+.lit .kick{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4vh}
+.lit p{font-family:var(--display);font-size:clamp(34px,4.7vw,96px);line-height:1.02;text-transform:uppercase;max-width:1500px}
+.lit p em{font-style:normal;color:var(--gold)}
+.lit .w{opacity:.2}
+/* ORIGIN */
+.origin{position:relative;background:#fff;color:#16101f;padding:16vh 3.2vw 14vh;overflow:hidden}
+.origin .kk{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--purple);margin-bottom:2.4vh;font-weight:700}
+.origin h2{font-size:clamp(52px,8.4vw,160px);color:var(--purple)}
+.origin h2 em{font-style:normal;color:#16101f}
+.origin .path{display:block;width:100%;height:auto;margin:7vh 0 2vh;overflow:visible}
+.origin .path path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round}
+.origin .path circle{fill:var(--purple)}
+.origin .stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
+.origin .stop small{font-size:12px;letter-spacing:.22em;color:var(--purple);font-weight:700;text-transform:uppercase}
+.origin .stop h3{font-family:var(--display);font-size:clamp(42px,4.6vw,88px);font-weight:400;line-height:.92;text-transform:uppercase;margin:.25em 0 .35em}
+.origin .stop p{font-size:16px;line-height:1.7;color:#463f52;max-width:38ch}
+@media (min-width:1800px){.bar .logo,.burger,.hero h1,.hero .card,.hero .sig,.hero .scroll,.mo h3,.mo p,.moments .tl,.quote .q p,.stats .nums span,.kit .info,.kit .pill,.logos .row,.films .head p,.fc h3,.fc p,.build .top p,.build figcaption,.build .foot,.r212 .lede,.pc .t,.r212 .act,.final .in>p,.final .pill,.rooms .hd p,.record li p,.mag .list time,.mag .foot,.origin .stop p,.lit .kick,.mag .kick,.room p,.room li span,.room .k,.room .pill,.record li h3,.record time,.record .kk,.origin .stop small,.origin .kk{zoom:1.15}}
+@media (min-width:2300px){.bar .logo,.burger,.hero h1,.hero .card,.hero .sig,.hero .scroll,.mo h3,.mo p,.moments .tl,.quote .q p,.stats .nums span,.kit .info,.kit .pill,.logos .row,.films .head p,.fc h3,.fc p,.build .top p,.build figcaption,.build .foot,.r212 .lede,.pc .t,.r212 .act,.final .in>p,.final .pill,.rooms .hd p,.record li p,.mag .list time,.mag .foot,.origin .stop p,.lit .kick,.mag .kick,.room p,.room li span,.room .k,.room .pill,.record li h3,.record time,.record .kk,.origin .stop small,.origin .kk{zoom:1.35}}
 @media (min-width:861px) and (max-width:1199px){
  .kit .gear{width:min(46vw,62vh);left:58%}
  .kit .info{width:min(260px,26vw)}
@@ -222,6 +307,19 @@ footer a:hover{color:var(--gold)}
  .final .me2{height:80svh}
 }
 @media (max-width:860px){
+ .rooms{padding:12vh 16px 4vh}.rooms .hd{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:5vh}.rooms .hd h2{font-size:min(17vw,96px)}.rooms .hd p{font-size:15px}
+ .room{top:9svh;height:84svh;grid-template-columns:1fr;grid-template-rows:38% minmax(0,1fr);border-radius:16px;margin-bottom:30svh}.room:last-of-type{margin-bottom:3vh}
+ .room .tx{padding:18px 18px 20px;gap:12px;justify-content:flex-start}.room .n{display:none}.room h3{font-size:clamp(34px,11vw,52px)}.room p{font-size:14px;line-height:1.5}
+ .room ul{gap:10px;padding-top:12px}.room li b{font-size:22px}.room li span{font-size:10.5px;margin-top:4px}.room .pill{padding:11px 18px;font-size:11px}
+ .record{padding:12vh 16px 8vh}.record .wrap{grid-template-columns:1fr;gap:5vh}.record .yr{position:relative;top:0}.record .big{display:none}.record h2{font-size:min(12.6vw,80px)}
+ .record ol{padding-left:32px}.record li::before{left:-32px}.record li{padding-bottom:6vh}.record li p{font-size:15px}.record .pill{margin-left:32px}
+ .mag{padding:11vh 0 9vh}.mag .rowt{font-size:min(17vw,90px)}.mag .list{margin:8vh 16px 0}.mag .list h2{font-size:min(13vw,64px)}
+ .mag .list a{grid-template-columns:96px minmax(0,1fr);gap:4px 14px;padding:16px 0}.mag .list img{display:block;grid-row:span 2;width:96px;height:64px;object-fit:cover;object-position:50% 30%;border-radius:6px}
+ .mag .list h3{font-size:16px}.mag .list i{display:none}.mag .foot{margin:5vh 16px 0}
+ .lit{padding:0 16px}.lit p{font-size:min(9vw,44px);line-height:1.05}
+ .origin{padding:12vh 16px 10vh}.origin h2{font-size:min(15vw,84px)}.origin .path{display:none}.origin .stops{grid-template-columns:1fr;gap:5vh;margin-top:6vh}
+ .origin .stop{border-left:3px solid var(--gold);padding-left:16px}.origin .stop h3{font-size:46px}.origin .stop p{font-size:15px}
+
  .bar .who{display:none}
  .menu{grid-template-columns:1fr}.menu .shade{display:none}
  .hero .me{height:72svh}
@@ -240,7 +338,12 @@ footer a:hover{color:var(--gold)}
  .pol{justify-content:flex-start;overflow-x:auto;padding:20px 8vw 30px;gap:18px;scroll-snap-type:x mandatory}.pc{width:min(62vw,320px);scroll-snap-align:center}
  .final{flex-direction:column;align-items:center}.final .in{width:100%;padding:14vh 5vw 4vh}.final .me2{position:relative;height:auto;width:88vw;right:auto;order:2}.final .me2 img{width:100%;height:auto}
 }
-@media (prefers-reduced-motion:reduce){.logos .row{animation:none}.hero .wipe{display:none}.quote .pix{display:none}.quote .stack figure{opacity:1}.kit .gear img:first-child,.kit .info .step:first-child{opacity:1}}
+@media (min-width:600px) and (max-width:860px){
+ .room{grid-template-rows:46% minmax(0,1fr)}.room .tx{padding:28px 30px;gap:16px;justify-content:center}
+ .room h3{font-size:64px}.room p{font-size:18px}.room li b{font-size:34px}.room li span{font-size:13px}.room .pill{padding:14px 24px;font-size:13px}
+ .record li p,.origin .stop p{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.lit .w{opacity:1}.record .line{transform:none}.logos .row{animation:none}.hero .wipe{display:none}.quote .pix{display:none}.quote .stack figure{opacity:1}.kit .gear img:first-child,.kit .info .step:first-child{opacity:1}}
 </style>
 </head>
 <body>
@@ -319,6 +422,31 @@ footer a:hover{color:var(--gold)}
  </div>
 </section>
 
+<section class="rooms" id="rooms" aria-label="Three careers">
+ <div class="hd"><h2 class="d">One person.<br><em>Three rooms.</em></h2><p>The organizing, the reporting and the music. Three careers that feed each other, all run from the same desk.</p></div>
+ <article class="room r1" data-light="0">
+  <figure><img src="img/capitol.jpg" alt="Rodriquez Wright II at the U.S. Capitol" width="1200" height="1800" loading="lazy" style="object-position:50% 32%"></figure>
+  <div class="tx"><span class="n" aria-hidden="true">01</span><span class="k">The strategist</span><h3>Campaigns</h3>
+   <p>Field organizer turned campaign manager. Since 2012 he has run races from the Nashville school board to a presidential primary, and directed field programs in more than two dozen states.</p>
+   <ul><li><b>14</b><span>Years in campaigns</span></li><li><b>25</b><span>States worked</span></li><li><b>2020</b><span>Bloomberg's Tennessee organizing director</span></li></ul>
+   <a class="pill" href="/campaigns/">The full record &rarr;</a></div>
+ </article>
+ <article class="room r2" data-light="1">
+  <figure><img src="press/rodriquez-wright-john-wall.jpg" alt="Rodriquez Wright II with John Wall at the DC Chamber of Commerce gala" width="1600" height="1067" loading="lazy" style="object-position:52% 30%"></figure>
+  <div class="tx"><span class="n" aria-hidden="true">02</span><span class="k">The publisher</span><h3>Washington DC Magazine</h3>
+   <p>Founder and editor-in-chief. He sets the direction, reports the stories and shoots the photos, from the Phoenix Awards to the DC Chamber of Commerce gala.</p>
+   <ul><li><b>2026</b><span>DC Chamber gala official media partner</span></li><li><b>NABJ</b><span>Member, National Association of Black Journalists</span></li><li><b>D.C.</b><span>Politics, culture, sports, people</span></li></ul>
+   <a class="pill" href="/publisher/">The magazine &rarr;</a></div>
+ </article>
+ <article class="room r3" data-light="1">
+  <figure><img src="img/hero.jpg" alt="Rodriquez Wright II, known as Rod212" width="1466" height="2200" loading="lazy" style="object-position:50% 24%"></figure>
+  <div class="tx"><span class="n" aria-hidden="true">03</span><span class="k">The artist</span><h3>Rod212</h3>
+   <p>He writes, produces and shoots his own hip-hop and R&amp;B. His songs have passed 2.8 million Spotify streams, and his music has been covered by The Source, EarMilk and Wordplay.</p>
+   <ul><li><b>2.8M+</b><span>Spotify streams</span></li><li><b>1M+</b><span>YouTube views on "Monday"</span></li><li><b>4.3M</b><span>TikTok views on "For The Summer"</span></li></ul>
+   <a class="pill" href="/rod212/">The music &rarr;</a></div>
+ </article>
+</section>
+
 <section class="kit" id="kit" aria-label="The kit">
  <h2 class="title d">The Kit</h2>
  <div class="glow" aria-hidden="true"></div>
@@ -349,6 +477,26 @@ footer a:hover{color:var(--gold)}
  </div>
 </section>
 
+<section class="record" id="record" aria-label="The record">
+ <div class="wrap">
+  <div class="yr"><span class="kk">The record, 2012 to 2026</span><h2 class="d">Fourteen years<br>in the field</h2><div class="big" aria-hidden="true"><b>2012</b></div></div>
+  <div>
+  <ol><i class="line" aria-hidden="true"></i>
+   <li data-y="2012"><time>2012</time><h3>The State Capitol, then the streets</h3><p>Legislative intern for State Senator Ophelia Ford, recognized by the Tennessee General Assembly in Senate Joint Resolution 905. That fall he organized Davidson County for the Tennessee Democratic Party and helped Sharon Gentry unseat a 27-year school board incumbent.</p></li>
+   <li data-y="2015"><time>2013 &ndash; 2015</time><h3>Running Nashville races</h3><p>Calvert Street Group, then campaign manager for Allegra Walker's run for General Sessions judge in 2014 and for former vice mayor Howard Gentry's 2015 campaign for mayor of Nashville.</p></li>
+   <li data-y="2016"><time>2015 &ndash; 2016</time><h3>Petition drives across the country</h3><p>With Revolution Field Strategies he directed signature drives and canvasses, including Montana's I-181 brain research bond, and worked Hillary Clinton's New Hampshire primary.</p></li>
+   <li data-y="2017"><time>2017</time><h3>An $800 million yes in Kansas City</h3><p>Field director for the canvass behind Kansas City's general obligation bond package, which voters approved. Then campaign manager for Omar Passons in San Diego County.</p></li>
+   <li data-y="2018"><time>2018</time><h3>270,000 signatures in Arizona</h3><p>Directed petition drives for Arizona's Invest in Ed initiative and for the Hillsborough County transportation tax, which voters approved. Tennessee state project director for BlackPAC.</p></li>
+   <li data-y="2019"><time>2019</time><h3>Bloomberg 2020, Tennessee</h3><p>Directed the Chicago canvass for The Black Institute's #KeepStarz campaign, then was named Tennessee organizing director for Michael Bloomberg's presidential campaign.</p></li>
+   <li data-y="2022"><time>2022</time><h3>Campaign manager for the District Attorney</h3><p>Through Leo Operations he managed Nashville District Attorney Glenn Funk's 2022 re-election campaign.</p></li>
+   <li data-y="2023"><time>2023</time><h3>A first for Metro Council</h3><p>Digital consultant to Zulfat Suara and Burkley Allen, re-elected as part of the first all-women at-large Metro Council delegation. Field consultant to SEIU Virginia that fall.</p></li>
+   <li data-y="2026"><time>2026</time><h3>The capital, on the record</h3><p>Washington DC Magazine covers the CBC Foundation's Phoenix Awards with Viola Davis and Rep. Ilhan Omar, and serves as official media partner of the DC Chamber of Commerce gala.</p></li>
+  </ol>
+  <a class="pill" href="/campaigns/">Every campaign &rarr;</a>
+  </div>
+ </div>
+</section>
+
 <section class="build" id="publisher" aria-label="Publisher">
  <div class="top"><h2 class="d">Building something<br>that lasts</h2>
  <p>Publisher of <b>Washington DC Magazine</b>, covering politics, culture, sports and community in the nation's capital. In 2026 the magazine was the official media partner of the DC Chamber of Commerce's Chamber's Choice Awards and Gala.</p></div>
@@ -363,6 +511,23 @@ footer a:hover{color:var(--gold)}
  <div class="foot"><span>Washington DC Magazine &nbsp;/&nbsp; Leo Operations</span><a class="pill ghost" href="https://www.washingtondcmagazine.com/author/rod/">Read his work &rarr;</a></div>
 </section>
 
+<section class="mag" id="stories" aria-label="From the magazine">
+ <p class="kick">Interviewed for Washington DC Magazine</p>
+ <div class="rowt r1" aria-hidden="true"><span>Viola Davis</span><span class="x">&#10022;</span><span class="o">Ilhan Omar</span><span class="x">&#10022;</span><span>Viola Davis</span><span class="x">&#10022;</span><span class="o">Ilhan Omar</span><span class="x">&#10022;</span><span>Viola Davis</span></div>
+ <div class="rowt r2" aria-hidden="true"><span class="p">John Wall</span><span class="x">&#10022;</span><span class="o">Cora Masters Barry</span><span class="x">&#10022;</span><span class="p">John Wall</span><span class="x">&#10022;</span><span class="o">Cora Masters Barry</span><span class="x">&#10022;</span><span class="p">John Wall</span></div>
+ <p class="sr">Interviews with Viola Davis, Rep. Ilhan Omar, John Wall and Cora Masters Barry.</p>
+ <div class="list"><h2 class="d">Latest from <span style="color:var(--gold)">the magazine</span></h2>
+  <a href="https://www.washingtondcmagazine.com/greg-banks-interview-new-orleans-singer-nyc-subway-to-world-stage/" target="_blank" rel="noopener" data-img="https://www.washingtondcmagazine.com/content/images/2026/10/greg-banks-elys-berroteran.jpg"><img src="https://www.washingtondcmagazine.com/content/images/2026/10/greg-banks-elys-berroteran.jpg" alt="" loading="lazy" width="96" height="64"><time datetime="2026-10-17">Oct 17, 2026</time><h3>Greg Banks Interview: The New Orleans Singer Who Went From NYC Subway Platforms to the World Stage</h3><i aria-hidden="true">&#8599;</i></a>
+  <a href="https://www.washingtondcmagazine.com/middeko-interview-faceless-baltimore-rapper-y2k-visual-kei/" target="_blank" rel="noopener" data-img="https://www.washingtondcmagazine.com/content/images/2026/10/middeko-fallinluv-cover.jpg"><img src="https://www.washingtondcmagazine.com/content/images/2026/10/middeko-fallinluv-cover.jpg" alt="" loading="lazy" width="96" height="64"><time datetime="2026-10-15">Oct 15, 2026</time><h3>MIDDEKO Interview: The Faceless Baltimore Rapper Building a Y2K, Visual-Kei World</h3><i aria-hidden="true">&#8599;</i></a>
+  <a href="https://www.washingtondcmagazine.com/howard-carr-the-long-view-exhibition-follow-up/" target="_blank" rel="noopener" data-img="https://www.washingtondcmagazine.com/content/images/2026/10/howard_feature_face.jpg"><img src="https://www.washingtondcmagazine.com/content/images/2026/10/howard_feature_face.jpg" alt="" loading="lazy" width="96" height="64"><time datetime="2026-10-08">Oct 8, 2026</time><h3>Howard R. Carr and the Long View: A Painter's Decades Come Into Focus</h3><i aria-hidden="true">&#8599;</i></a>
+  <a href="https://www.washingtondcmagazine.com/bipartisan-american-affordability-jobs-act-permitting-reform/" target="_blank" rel="noopener" data-img="https://www.washingtondcmagazine.com/content/images/2026/10/american-affordability-jobs-act-permitting-1790972337.jpg"><img src="https://www.washingtondcmagazine.com/content/images/2026/10/american-affordability-jobs-act-permitting-1790972337.jpg" alt="" loading="lazy" width="96" height="64"><time datetime="2026-10-02">Oct 2, 2026</time><h3>Four Senators Reach a Bipartisan Deal to Speed Up Energy Projects and Make Data Centers Pay Their Share</h3><i aria-hidden="true">&#8599;</i></a>
+  <a href="https://www.washingtondcmagazine.com/durbin-state-department-global-water-programs-usaid/" target="_blank" rel="noopener" data-img="https://www.washingtondcmagazine.com/content/images/2026/09/durbin-brooks-meeting-1790715327.jpg"><img src="https://www.washingtondcmagazine.com/content/images/2026/09/durbin-brooks-meeting-1790715327.jpg" alt="" loading="lazy" width="96" height="64"><time datetime="2026-09-29">Sep 29, 2026</time><h3>Durbin Meets With State Department to Protect Global Water Programs After USAID Cuts</h3><i aria-hidden="true">&#8599;</i></a>
+  <a href="https://www.washingtondcmagazine.com/stillness-in-action-howard-r-carrs-half-century-in-the-georgetown-studio/" target="_blank" rel="noopener" data-img="https://www.washingtondcmagazine.com/content/images/2026/09/01_Howard_R_Carr_The_Fall_of_Icarus.jpg"><img src="https://www.washingtondcmagazine.com/content/images/2026/09/01_Howard_R_Carr_The_Fall_of_Icarus.jpg" alt="" loading="lazy" width="96" height="64"><time datetime="2026-09-25">Sep 25, 2026</time><h3>Stillness in Action: Howard R. Carr's Half-Century in the Georgetown Studio</h3><i aria-hidden="true">&#8599;</i></a>
+ </div>
+ <div class="foot"><span>Washington DC Magazine, founded by Rodriquez Wright II</span><a class="pill ghost" href="https://www.washingtondcmagazine.com/author/rod/">All his stories &rarr;</a></div>
+ <div class="peek" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+</section>
+
 <section class="r212" id="artist" aria-label="Rod212">
  <h2 class="d">Same voice.<br>Different stage.</h2>
  <p class="lede">Recording artist releasing as <b>Rod212</b>. "Monday" passed a million views, "For The Summer" has 815K streams, and creators have used his songs in 280+ videos.</p>
@@ -374,6 +539,22 @@ footer a:hover{color:var(--gold)}
   <a class="pc" href="https://www.youtube.com/watch?v=ugNhFyG2SlQ" target="_blank" rel="noopener" style="--r:-5deg"><div class="v"><img src="media/be-scrolling.jpg" alt="Rod212, Be Scrolling music video" loading="lazy" width="400" height="500"><video src="media/be-scrolling.mp4" muted loop playsinline preload="none"></video></div><div class="t"><b>Be Scrolling</b><span>Latest single</span></div></a>
  </div>
  <div class="act"><a class="pill" href="/rod212/">The music &rarr;</a></div>
+</section>
+
+<section class="lit" aria-label="Clients">
+ <span class="kick">Behind the lens and on the campaign</span>
+ <p>His photo and video clients have included <em>Nashville Mayor Freddie O'Connell</em>, the <em>Memphis Grizzlies</em>, the <em>National Black Caucus of State Legislators</em>, <em>Meharry Medical College</em>, state legislators Justin Jones, London Lamar and Gloria Johnson, and <em>Dan Osborn's</em> U.S. Senate campaign.</p>
+</section>
+
+<section class="origin" id="origin" aria-label="Where it started">
+ <span class="kk">Where it started</span>
+ <h2 class="d">Chicago to<br><em>the capital.</em></h2>
+ <svg class="path" viewBox="0 0 1200 170" aria-hidden="true"><path d="M30 120 C 170 10, 300 170, 440 90 S 700 10, 840 100 S 1080 150, 1170 50"/><circle cx="30" cy="120" r="11"/><circle cx="440" cy="90" r="11"/><circle cx="840" cy="100" r="11"/></svg>
+ <div class="stops">
+  <div class="stop"><small>01 &nbsp;Where it starts</small><h3>Chicago</h3><p>Rodriquez Wright II grew up in Chicago. In 2019 he came home to direct the city canvass for The Black Institute's #KeepStarz campaign.</p></div>
+  <div class="stop"><small>02 &nbsp;Where it was built</small><h3>Nashville</h3><p>He came south for Tennessee State University, studied English, made the dean's list and earned a Master of Public Administration. He has run campaigns from Nashville since 2012, and founded Leo Operations there.</p></div>
+  <div class="stop"><small>03 &nbsp;Where it's published</small><h3>Washington, D.C.</h3><p>He founded Washington DC Magazine and serves as its editor-in-chief, covering the politics, culture and people of the nation's capital.</p></div>
+ </div>
 </section>
 
 <section class="final" id="contact" aria-label="Work with me">
@@ -451,7 +632,7 @@ const wipe=document.querySelector('.hero .wipe');
 const inWipe=(x,y)=>{const r=wipe.getBoundingClientRect();if(y<r.top||y>r.bottom)return false;const m=getComputedStyle(wipe).clipPath.match(/polygon\((.*)\)/);if(!m)return false;
  const v=(t,L)=>t.endsWith('%')?parseFloat(t)/100*L:parseFloat(t);const P=m[1].split(',').map(q=>{const [a,b]=q.trim().split(/\s+/);return [r.left+v(a,r.width),r.top+v(b,r.height)]});
  let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins};
-const tone=()=>{if(wipe&&inWipe(26,38))return false;for(const e of document.elementsFromPoint(26,38)){if(e.closest('.bar,#menu'))continue;const sec=e.closest('section');return !!(sec&&sec.matches('.hero,.moments,.build,.r212'))}return false};
+const tone=()=>{if(wipe&&inWipe(26,38))return false;for(const e of document.elementsFromPoint(26,38)){if(e.closest('.bar,#menu'))continue;const dl=e.closest('[data-light]');if(dl)return dl.dataset.light==='1';const sec=e.closest('section');return !!(sec&&sec.matches('.hero,.moments,.build,.r212,.record,.origin'))}return false};
 const setTone=()=>bar.classList.toggle('lt',tone());
 gsap.ticker.add(()=>{if(++tk%6===0)setTone()});addEventListener('scroll',setTone,{passive:true});setTone();
 
@@ -500,6 +681,51 @@ gsap.from('.pc',{y:160,rotate:i=>(i%2?20:-20),opacity:0,duration:1.2,ease:'expo.
 // FINAL
 gsap.from('.final .me2',{xPercent:20,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.final',start:'top 60%'}});
 gsap.from('.final .in>*',{y:40,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.final',start:'top 60%'}});
+
+// ROOMS stacking cards
+const rms=gsap.utils.toArray('.room');
+gsap.from('.rooms .hd h2',{yPercent:30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.rooms',start:'top 75%'}});
+rms.forEach((r,i)=>{
+ if(i<rms.length-1)gsap.to(r,{scale:.9,filter:'brightness(.55)',ease:'none',scrollTrigger:{trigger:rms[i+1],start:'top 85%',end:'top 11%',scrub:true}});
+ gsap.fromTo(r.querySelector('figure img'),{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'top 11%',scrub:true}});
+ gsap.from(r.querySelectorAll('.tx>*:not(.n)'),{y:40,opacity:0,duration:1,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:r,start:'top 55%'}});
+ const ul=r.querySelectorAll('li b');ul.forEach(b=>{const m=b.textContent.match(/^([\d.]+)(.*)$/);if(!m||b.textContent==='2020'||b.textContent==='2026')return;const n=+m[1],dec=m[1].includes('.')?1:0,o={v:0};
+  gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:r,start:'top 55%'},onUpdate:()=>b.textContent=o.v.toFixed(dec)+m[2]})});
+});
+
+// RECORD timeline
+const big=document.querySelector('.record .big b');
+const setY=y=>{if(!big||big.textContent===y)return;big.textContent=y;gsap.fromTo(big,{yPercent:100},{yPercent:0,duration:.7,ease:'expo.out'})};
+gsap.to('.record .line',{scaleY:1,ease:'none',scrollTrigger:{trigger:'.record ol',start:'top 60%',end:'bottom 60%',scrub:true}});
+gsap.from('.record .yr>*',{y:40,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.record',start:'top 70%'}});
+const lis=gsap.utils.toArray('.record li');
+lis.forEach((li,i)=>{
+ gsap.from(li,{x:50,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:li,start:'top 85%'}});
+ ScrollTrigger.create({trigger:li,start:'top 60%',onEnter:()=>{li.classList.add('on');setY(li.dataset.y)},onLeaveBack:()=>{li.classList.remove('on');setY(i?lis[i-1].dataset.y:'2012')}});
+});
+
+// MAG kinetic names + stories
+gsap.fromTo('.mag .r1',{xPercent:0},{xPercent:-28,ease:'none',scrollTrigger:{trigger:'.mag',start:'top bottom',end:'center top',scrub:true}});
+gsap.fromTo('.mag .r2',{xPercent:-28},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.mag',start:'top bottom',end:'center top',scrub:true}});
+gsap.from('.mag .list h2',{yPercent:40,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.mag .list',start:'top 80%'}});
+gsap.from('.mag .list a',{y:30,opacity:0,duration:.9,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:'.mag .list',start:'top 70%'}});
+if(matchMedia('(hover:hover)').matches){const pk=document.querySelector('.mag .peek'),pi=pk.querySelector('img'),px=gsap.quickTo(pk,'left',{duration:.5,ease:'power3'}),py=gsap.quickTo(pk,'top',{duration:.5,ease:'power3'});
+ document.querySelectorAll('.mag .list a').forEach(a=>{a.addEventListener('mouseenter',()=>{pi.src=a.dataset.img;pk.classList.add('on')});a.addEventListener('mouseleave',()=>pk.classList.remove('on'))});
+ document.querySelector('.mag .list').addEventListener('mousemove',e=>{px(Math.min(e.clientX+220,innerWidth-180));py(e.clientY)})}
+
+// LIT word-by-word
+const lp=document.querySelector('.lit p');
+const wrapW=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const sp=document.createElement('span');sp.className='w';sp.textContent=t;f.append(sp)}});n.replaceWith(f)}else wrapW(n)})};
+wrapW(lp);
+gsap.timeline({scrollTrigger:{trigger:'.lit',start:'top top',end:'+=140%',scrub:1,pin:true}}).to('.lit .w',{opacity:1,stagger:.1,ease:'none'}).to({},{duration:.6});
+
+// ORIGIN path draw
+const op=document.querySelector('.origin .path path');
+if(op&&getComputedStyle(op.parentNode).display!=='none'){const L=op.getTotalLength();gsap.set(op,{strokeDasharray:L,strokeDashoffset:L});
+ gsap.to(op,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.origin .path',start:'top 85%',end:'bottom 35%',scrub:true}});
+ gsap.utils.toArray('.origin .path circle').forEach((c,i)=>gsap.from(c,{scale:0,transformOrigin:'50% 50%',duration:.6,ease:'back.out(3)',scrollTrigger:{trigger:'.origin .path',start:`top ${80-i*18}%`}}))}
+gsap.from('.origin h2',{yPercent:30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.origin',start:'top 75%'}});
+gsap.from('.origin .stop',{y:60,opacity:0,duration:1.1,ease:'expo.out',stagger:.15,scrollTrigger:{trigger:'.origin .stops',start:'top 85%'}});
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script>
